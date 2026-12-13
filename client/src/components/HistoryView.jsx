@@ -1,4 +1,12 @@
-import { ArrowUpRight, Clock, FileText, Plus, Trash2 } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import {
+  ArrowUpRight,
+  Clock,
+  FileText,
+  Plus,
+  Search,
+  Trash2,
+} from 'lucide-react';
 
 function scoreBadgeClasses(score) {
   if (score >= 75) {
@@ -29,9 +37,45 @@ export default function HistoryView({
   onDelete,
   onNewAnalysis,
 }) {
+  const [query, setQuery] = useState('');
+  const [sortBy, setSortBy] = useState('newest'); // 'newest' | 'highest' | 'lowest'
+  const [confirmDeleteId, setConfirmDeleteId] = useState(null);
+
+  const stats = useMemo(() => {
+    const total = history.length;
+    if (total === 0) return { total: 0, avg: 0, best: 0 };
+    const scores = history.map((h) => Number(h.ats_score) || 0);
+    const sum = scores.reduce((a, b) => a + b, 0);
+    return {
+      total,
+      avg: Math.round(sum / total),
+      best: Math.max(...scores),
+    };
+  }, [history]);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const list = q
+      ? history.filter(
+          (item) =>
+            (item.job_role || '').toLowerCase().includes(q) ||
+            (item.file_name || '').toLowerCase().includes(q)
+        )
+      : [...history];
+
+    if (sortBy === 'highest') {
+      list.sort((a, b) => (b.ats_score ?? 0) - (a.ats_score ?? 0));
+    } else if (sortBy === 'lowest') {
+      list.sort((a, b) => (a.ats_score ?? 0) - (b.ats_score ?? 0));
+    } else {
+      list.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+    }
+    return list;
+  }, [history, query, sortBy]);
+
   return (
-    <div className="mx-auto max-w-6xl">
-      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <div className="mx-auto max-w-6xl space-y-6">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-2xl font-semibold tracking-tight text-stone-900">
             Saved Evaluations
@@ -51,6 +95,70 @@ export default function HistoryView({
         </button>
       </div>
 
+      {/* Compact KPI Strip */}
+      {history.length > 0 && (
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div className="rounded-xl border border-[#E7E1D8] bg-white px-4 py-3.5 shadow-[0_1px_2px_rgba(28,25,23,0.03)]">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+              Total Scans
+            </p>
+            <p className="mt-1 text-2xl font-bold tabular-nums text-stone-900">
+              {stats.total}
+            </p>
+          </div>
+          <div className="rounded-xl border border-[#E7E1D8] bg-white px-4 py-3.5 shadow-[0_1px_2px_rgba(28,25,23,0.03)]">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+              Average Score
+            </p>
+            <p className="mt-1 text-2xl font-bold tabular-nums text-[#C2410C]">
+              {stats.avg}
+              <span className="ml-0.5 text-sm font-medium text-stone-400">/100</span>
+            </p>
+          </div>
+          <div className="rounded-xl border border-[#E7E1D8] bg-white px-4 py-3.5 shadow-[0_1px_2px_rgba(28,25,23,0.03)]">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+              Best Score
+            </p>
+            <p className="mt-1 text-2xl font-bold tabular-nums text-[#3F6212]">
+              {stats.best}
+              <span className="ml-0.5 text-sm font-medium text-stone-400">/100</span>
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* Search & Sort Bar */}
+      {history.length > 0 && (
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="relative flex-1 sm:max-w-sm">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search by role or file name..."
+              className="w-full rounded-xl border border-[#D8D0C4] bg-white py-2 pl-9 pr-3 text-sm text-stone-900 placeholder-stone-400 outline-none transition focus:border-[#C2410C] focus:ring-2 focus:ring-[#C2410C]/15"
+            />
+          </div>
+
+          <div className="flex items-center gap-2">
+            <label htmlFor="history-sort" className="text-xs font-medium text-stone-500">
+              Sort:
+            </label>
+            <select
+              id="history-sort"
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              className="rounded-xl border border-[#D8D0C4] bg-white px-3 py-2 text-xs font-medium text-stone-800 outline-none transition focus:border-[#C2410C] focus:ring-2 focus:ring-[#C2410C]/15"
+            >
+              <option value="newest">Newest</option>
+              <option value="highest">Highest Score</option>
+              <option value="lowest">Lowest Score</option>
+            </select>
+          </div>
+        </div>
+      )}
+
       {history.length === 0 ? (
         <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#D6CEC2] bg-white px-6 py-16 text-center">
           <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FAF8F4] text-stone-400 ring-1 ring-[#E7E1D8]">
@@ -68,18 +176,32 @@ export default function HistoryView({
             Start an Analysis
           </button>
         </div>
+      ) : filtered.length === 0 ? (
+        <div className="rounded-2xl border border-[#E7E1D8] bg-white px-6 py-12 text-center">
+          <p className="text-sm font-medium text-stone-700">No matching evaluations found.</p>
+          <button
+            type="button"
+            onClick={() => setQuery('')}
+            className="mt-2 text-xs font-medium text-[#C2410C] hover:underline"
+          >
+            Clear search
+          </button>
+        </div>
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {history.map((item) => {
+          {filtered.map((item) => {
             const isActive = String(item.id) === String(activeId);
+            const isConfirming = String(confirmDeleteId) === String(item.id);
             return (
               <div
                 key={item.id}
-                onClick={() => onSelect(item.id)}
+                onClick={() => {
+                  if (!isConfirming) onSelect(item.id);
+                }}
                 role="button"
                 tabIndex={0}
                 onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
+                  if (!isConfirming && (e.key === 'Enter' || e.key === ' ')) {
                     e.preventDefault();
                     onSelect(item.id);
                   }
@@ -111,29 +233,59 @@ export default function HistoryView({
                 </div>
 
                 <div className="mt-5 flex items-center justify-between border-t border-[#EFEAE2] pt-3">
-                  <div className="flex items-center gap-2 text-[11px] text-stone-500">
-                    <span>{formatDate(item.created_at)}</span>
-                    <span className="text-stone-300">·</span>
-                    <span className="capitalize">{item.provider_used}</span>
-                  </div>
-
-                  <div className="flex items-center gap-1">
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onDelete(item.id);
-                      }}
-                      className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-stone-400 transition hover:bg-[#FDF2F4] hover:text-[#9F1239]"
-                      aria-label={`Delete ${item.job_role} analysis`}
-                      title="Delete analysis"
+                  {isConfirming ? (
+                    <div
+                      className="flex w-full items-center justify-between gap-2"
+                      onClick={(e) => e.stopPropagation()}
                     >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
-                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-stone-400 transition group-hover:bg-[#FAF8F4] group-hover:text-[#C2410C]">
-                      <ArrowUpRight className="h-4 w-4" />
-                    </span>
-                  </div>
+                      <span className="text-xs font-medium text-[#9F1239]">Delete report?</span>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setConfirmDeleteId(null);
+                            onDelete(item.id);
+                          }}
+                          className="rounded-md bg-[#9F1239] px-2.5 py-1 text-[11px] font-semibold text-white transition hover:bg-[#881337]"
+                        >
+                          Yes
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setConfirmDeleteId(null)}
+                          className="rounded-md border border-[#D8D0C4] bg-white px-2.5 py-1 text-[11px] font-medium text-stone-700 transition hover:bg-[#FAF8F4]"
+                        >
+                          No
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      <div className="flex items-center gap-2 text-[11px] text-stone-500">
+                        <span>{formatDate(item.created_at)}</span>
+                        <span className="text-stone-300">·</span>
+                        <span className="capitalize">{item.provider_used}</span>
+                      </div>
+
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setConfirmDeleteId(item.id);
+                          }}
+                          className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-stone-400 transition hover:bg-[#FDF2F4] hover:text-[#9F1239]"
+                          aria-label={`Delete ${item.job_role} analysis`}
+                          title="Delete analysis"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                        <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-stone-400 transition group-hover:bg-[#FAF8F4] group-hover:text-[#C2410C]">
+                          <ArrowUpRight className="h-4 w-4" />
+                        </span>
+                      </div>
+                    </>
+                  )}
                 </div>
               </div>
             );

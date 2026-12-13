@@ -147,7 +147,7 @@ export default function Dashboard() {
   const navTab = view === 'loading' ? 'analyze' : view;
 
   return (
-    <div className="min-h-screen bg-[#F6F3EE] text-stone-900">
+    <div className="flex min-h-screen flex-col bg-[#F6F3EE] text-stone-900">
       <Header
         activeTab={navTab}
         historyCount={history.length}
@@ -157,7 +157,7 @@ export default function Dashboard() {
         onExportMarkdown={handleExportMarkdown}
       />
 
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
         {error && (
           <div className="mx-auto mb-6 flex max-w-6xl items-center justify-between gap-3 rounded-xl border border-[#F3C8D1] bg-[#FDF2F4] px-4 py-3 text-sm text-[#9F1239]">
             <div className="flex items-center gap-2">
@@ -238,7 +238,10 @@ export default function Dashboard() {
             )}
 
             {(reportTab === 'overview' || reportTab === 'audit') && (
-              <SectionAudit sections={report.section_audit} />
+              <SectionAudit
+                sections={report.section_audit}
+                missingKeywords={report.missing_keywords}
+              />
             )}
 
             {(reportTab === 'overview' || reportTab === 'rewrites') && (
@@ -247,6 +250,12 @@ export default function Dashboard() {
           </div>
         )}
       </main>
+
+      <footer className="border-t border-[#E7E1D8] bg-[#FFFEFC]/80 py-4">
+        <p className="mx-auto max-w-7xl px-4 text-center text-xs text-stone-500 sm:px-6 lg:px-8">
+          Resume Gap Checker · In-Memory PDF Parsing · Multi-LLM Fallback (Groq · Gemini · OpenRouter)
+        </p>
+      </footer>
     </div>
   );
 }
