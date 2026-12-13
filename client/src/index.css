@@ -28,3 +28,25 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #bfb6a7;
 }
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #1c1917 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  section {
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

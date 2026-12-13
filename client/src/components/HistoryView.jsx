@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import {
   ArrowUpRight,
+  BarChart3,
   Clock,
   FileText,
   Plus,
@@ -123,6 +124,61 @@ export default function HistoryView({
               {stats.best}
               <span className="ml-0.5 text-sm font-medium text-stone-400">/100</span>
             </p>
+          </div>
+        </div>
+      )}
+
+      {/* Role Score Comparison (when 2+ scans exist) */}
+      {history.length >= 2 && (
+        <div className="rounded-2xl border border-[#E7E1D8] bg-white p-5 shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
+          <div className="mb-3.5 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <BarChart3 className="h-4 w-4 text-[#C2410C]" />
+              <h3 className="text-sm font-semibold text-stone-900">
+                Role Score Comparison
+              </h3>
+            </div>
+            <span className="text-[11px] text-stone-500">
+              Click any role to open report
+            </span>
+          </div>
+
+          <div className="space-y-2.5">
+            {history.slice(0, 6).map((item) => {
+              const score = Math.max(0, Math.min(100, Number(item.ats_score) || 0));
+              const barColor =
+                score >= 75
+                  ? 'bg-[#4D7C0F]'
+                  : score >= 50
+                  ? 'bg-[#C2410C]'
+                  : 'bg-[#9F1239]';
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onSelect(item.id)}
+                  className="group block w-full rounded-lg px-2 py-1 text-left transition hover:bg-[#FAF8F4]"
+                >
+                  <div className="mb-1 flex items-center justify-between gap-3 text-xs">
+                    <span className="truncate font-medium text-stone-800 group-hover:text-[#C2410C]">
+                      {item.job_role}{' '}
+                      <span className="font-normal text-stone-400">
+                        · {item.file_name}
+                      </span>
+                    </span>
+                    <span className="shrink-0 font-semibold tabular-nums text-stone-900">
+                      {score}%
+                    </span>
+                  </div>
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-[#EFEAE2]">
+                    <div
+                      className={`h-full rounded-full transition-all duration-500 ${barColor}`}
+                      style={{ width: `${score}%` }}
+                    />
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </div>
       )}

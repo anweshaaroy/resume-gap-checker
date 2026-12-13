@@ -3,7 +3,6 @@ import {
   AlertCircle,
   ClipboardList,
   LayoutGrid,
-  Loader2,
   PenLine,
   Tags,
   X,
@@ -17,6 +16,7 @@ import {
 } from '../services/api.js';
 import Header from '../components/Header.jsx';
 import HistoryView from '../components/HistoryView.jsx';
+import AnalysisLoader from '../components/AnalysisLoader.jsx';
 import ResumeUploader from '../components/ResumeUploader.jsx';
 import ScoreGauge from '../components/ScoreGauge.jsx';
 import SkillGapCard from '../components/SkillGapCard.jsx';
@@ -144,6 +144,14 @@ export default function Dashboard() {
     URL.revokeObjectURL(url);
   }
 
+  function handlePrintReport() {
+    if (!report) return;
+    setReportTab('overview');
+    setTimeout(() => {
+      window.print();
+    }, 80);
+  }
+
   const navTab = view === 'loading' ? 'analyze' : view;
 
   return (
@@ -155,6 +163,7 @@ export default function Dashboard() {
         apiMode={apiMode}
         onNavigate={handleNavigate}
         onExportMarkdown={handleExportMarkdown}
+        onPrintReport={handlePrintReport}
       />
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
@@ -182,17 +191,7 @@ export default function Dashboard() {
           />
         )}
 
-        {view === 'loading' && (
-          <div className="mx-auto flex max-w-2xl flex-col items-center justify-center rounded-2xl border border-[#E7E1D8] bg-white px-6 py-24 text-center shadow-[0_2px_8px_rgba(28,25,23,0.04)]">
-            <Loader2 className="h-8 w-8 animate-spin text-[#C2410C]" />
-            <p className="mt-4 text-base font-semibold text-stone-900">
-              Analyzing Resume &amp; Matching Keywords
-            </p>
-            <p className="mt-1 text-xs text-stone-500">
-              Evaluating ATS alignment, auditing sections, and crafting bullet rewrites...
-            </p>
-          </div>
-        )}
+        {view === 'loading' && <AnalysisLoader />}
 
         {view === 'history' && (
           <HistoryView
@@ -209,7 +208,7 @@ export default function Dashboard() {
             <ScoreGauge report={report} />
 
             {/* Clean Report Section Tabs */}
-            <div className="flex flex-wrap items-center gap-2 border-b border-[#E7E1D8] pb-3">
+            <div className="no-print flex flex-wrap items-center gap-2 border-b border-[#E7E1D8] pb-3">
               {REPORT_TABS.map(({ id, label, icon: TabIcon }) => {
                 const isActive = reportTab === id;
                 return (
@@ -251,7 +250,7 @@ export default function Dashboard() {
         )}
       </main>
 
-      <footer className="border-t border-[#E7E1D8] bg-[#FFFEFC]/80 py-4">
+      <footer className="no-print border-t border-[#E7E1D8] bg-[#FFFEFC]/80 py-4">
         <p className="mx-auto max-w-7xl px-4 text-center text-xs text-stone-500 sm:px-6 lg:px-8">
           Resume Gap Checker · In-Memory PDF Parsing · Multi-LLM Fallback (Groq · Gemini · OpenRouter)
         </p>

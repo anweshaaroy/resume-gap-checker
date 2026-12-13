@@ -33,7 +33,31 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
   const [validationError, setValidationError] = useState('');
 
   const step1Done = Boolean(file);
-  const step2Done = jobDescription.trim().length >= MIN_JD_LENGTH;
+  const jdLen = jobDescription.trim().length;
+  const step2Done = jdLen >= MIN_JD_LENGTH;
+  const jdQuality =
+    jdLen === 0
+      ? null
+      : jdLen < 150
+      ? {
+          label: 'Short — add responsibilities & required skills for better accuracy',
+          color: 'text-[#B45309]',
+          bar: 'bg-[#B45309]',
+          pct: Math.min(35, Math.round((jdLen / 150) * 35)),
+        }
+      : jdLen < 400
+      ? {
+          label: 'Good length',
+          color: 'text-[#C2410C]',
+          bar: 'bg-[#C2410C]',
+          pct: 68,
+        }
+      : {
+          label: 'Detailed — optimal for ATS matching',
+          color: 'text-[#3F6212]',
+          bar: 'bg-[#4D7C0F]',
+          pct: 100,
+        };
 
   function validateAndSetFile(candidate) {
     if (!candidate) return;
@@ -269,6 +293,19 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
               placeholder="Paste the full job description including responsibilities, qualifications, and required skills..."
               className="w-full resize-y rounded-xl border border-[#D8D0C4] bg-[#FFFEFC] px-4 py-3.5 text-sm leading-relaxed text-stone-900 placeholder-stone-400 outline-none transition focus:border-[#C2410C] focus:ring-2 focus:ring-[#C2410C]/15"
             />
+            {jdQuality && (
+              <div className="mt-2 space-y-1">
+                <div className="h-1 w-full overflow-hidden rounded-full bg-[#EFEAE2]">
+                  <div
+                    className={`h-full rounded-full transition-all duration-300 ${jdQuality.bar}`}
+                    style={{ width: `${jdQuality.pct}%` }}
+                  />
+                </div>
+                <p className={`text-[11px] font-medium ${jdQuality.color}`}>
+                  JD Quality: {jdQuality.label}
+                </p>
+              </div>
+            )}
           </div>
 
           {validationError && (

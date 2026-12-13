@@ -1,4 +1,15 @@
-import { Clock, Download, FileSearch, FileSpreadsheet, Radio, Sparkles } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import {
+  ChevronDown,
+  Clock,
+  Download,
+  FileSearch,
+  FileSpreadsheet,
+  FileText,
+  Printer,
+  Radio,
+  Sparkles,
+} from 'lucide-react';
 
 export default function Header({
   activeTab,
@@ -7,9 +18,25 @@ export default function Header({
   apiMode,
   onNavigate,
   onExportMarkdown,
+  onPrintReport,
 }) {
+  const [exportOpen, setExportOpen] = useState(false);
+  const menuRef = useRef(null);
+
+  useEffect(() => {
+    function handleOutsideClick(e) {
+      if (menuRef.current && !menuRef.current.contains(e.target)) {
+        setExportOpen(false);
+      }
+    }
+    if (exportOpen) {
+      document.addEventListener('mousedown', handleOutsideClick);
+    }
+    return () => document.removeEventListener('mousedown', handleOutsideClick);
+  }, [exportOpen]);
+
   return (
-    <header className="sticky top-0 z-30 border-b border-[#E7E1D8] bg-[#FFFEFC]/95 backdrop-blur">
+    <header className="no-print sticky top-0 z-30 border-b border-[#E7E1D8] bg-[#FFFEFC]/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {/* Brand */}
         <button
@@ -18,7 +45,7 @@ export default function Header({
           className="flex items-center gap-2.5 text-left transition hover:opacity-85"
         >
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFF1EB] text-[#C2410C] ring-1 ring-[#F6C8B6]">
-            <FileSearch className="h-4.5 w-4.5" />
+            <FileSearch className="h-4 w-4" />
           </div>
           <div className="hidden sm:block">
             <h1 className="text-sm font-semibold tracking-tight text-stone-900">
@@ -111,14 +138,44 @@ export default function Header({
           </span>
 
           {hasReport && activeTab === 'report' && (
-            <button
-              type="button"
-              onClick={onExportMarkdown}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D0C4] bg-white px-3 py-1.5 text-xs font-medium text-stone-800 shadow-[0_1px_2px_rgba(28,25,23,0.04)] transition hover:border-stone-400 hover:bg-[#FAF8F4]"
-            >
-              <Download className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Export</span>
-            </button>
+            <div ref={menuRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setExportOpen((prev) => !prev)}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D0C4] bg-white px-3 py-1.5 text-xs font-medium text-stone-800 shadow-[0_1px_2px_rgba(28,25,23,0.04)] transition hover:border-stone-400 hover:bg-[#FAF8F4]"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">Export</span>
+                <ChevronDown className="h-3 w-3 text-stone-500" />
+              </button>
+
+              {exportOpen && (
+                <div className="absolute right-0 mt-2 w-48 overflow-hidden rounded-xl border border-[#E7E1D8] bg-white py-1 shadow-[0_8px_24px_rgba(28,25,23,0.08)]">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setExportOpen(false);
+                      onExportMarkdown();
+                    }}
+                    className="flex w-full items-center gap-2.5 px-3.5 py-2 text-left text-xs font-medium text-stone-700 transition hover:bg-[#FAF8F4] hover:text-stone-900"
+                  >
+                    <FileText className="h-3.5 w-3.5 text-[#C2410C]" />
+                    Export Markdown (.md)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setExportOpen(false);
+                      onPrintReport();
+                    }}
+                    className="flex w-full items-center gap-2.5 px-3.5 py-2 text-left text-xs font-medium text-stone-700 transition hover:bg-[#FAF8F4] hover:text-stone-900"
+                  >
+                    <Printer className="h-3.5 w-3.5 text-[#C2410C]" />
+                    Print / Save PDF
+                  </button>
+                </div>
+              )}
+            </div>
           )}
         </div>
       </div>

@@ -16,14 +16,41 @@ export default function BulletRewriter({ rewrites = [] }) {
 
   return (
     <section className="rounded-xl border border-[#E7E1D8] bg-white p-5 shadow-[0_1px_3px_rgba(28,25,23,0.04)] md:p-6">
-      <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-2">
-          <PenLine className="h-4 w-4 text-[#C2410C]" />
-          <h3 className="text-sm font-semibold text-stone-900">Bullet-Point Rewrites</h3>
+      <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <div className="flex items-center gap-2">
+            <PenLine className="h-4 w-4 text-[#C2410C]" />
+            <h3 className="text-sm font-semibold text-stone-900">Bullet-Point Rewrites</h3>
+          </div>
+          <p className="mt-0.5 text-[11px] text-stone-500">
+            Tip: Replace sample metrics with your actual verified numbers before sending.
+          </p>
         </div>
-        <p className="text-[11px] text-stone-500">
-          Tip: Replace sample metrics with your actual verified numbers before sending.
-        </p>
+
+        {rewrites.length > 0 && (
+          <button
+            type="button"
+            onClick={() =>
+              handleCopy(
+                rewrites.map((item) => `• ${item.after}`).join('\n'),
+                '__all__'
+              )
+            }
+            className="no-print inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#D8D0C4] bg-[#FAF8F4] px-3 py-1.5 text-xs font-medium text-stone-700 transition hover:border-stone-400 hover:bg-white"
+          >
+            {copiedIndex === '__all__' ? (
+              <>
+                <Check className="h-3.5 w-3.5 text-[#4D7C0F]" />
+                Copied All
+              </>
+            ) : (
+              <>
+                <Copy className="h-3.5 w-3.5" />
+                Copy All
+              </>
+            )}
+          </button>
+        )}
       </div>
 
       {rewrites.length === 0 ? (
