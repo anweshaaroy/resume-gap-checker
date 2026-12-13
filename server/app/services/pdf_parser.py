@@ -2,7 +2,7 @@ import hashlib
 import re
 import unicodedata
 
-import fitz  # PyMuPDF
+import pymupdf
 
 
 class PDFParseError(ValueError):
@@ -18,12 +18,12 @@ def is_pdf_magic_bytes(data: bytes) -> bool:
 
 
 def extract_text_from_pdf(pdf_bytes: bytes, min_chars: int = 50) -> str:
-    """Extract clean readable text from an in-memory PDF using PyMuPDF (fitz)."""
+    """Extract clean readable text from an in-memory PDF using PyMuPDF."""
     if not pdf_bytes or not is_pdf_magic_bytes(pdf_bytes):
         raise PDFParseError("Invalid PDF file. Please upload a genuine .pdf document.")
 
     try:
-        doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+        doc = pymupdf.open(stream=pdf_bytes, filetype="pdf")
     except Exception as exc:
         raise PDFParseError("Could not open the uploaded PDF. The file may be corrupted.") from exc
 
