@@ -197,8 +197,14 @@ async def analyze_with_fallback(
             logger.info("Resume analysis succeeded using provider=%s", name)
             return validated, name
         except Exception as exc:
+            msg = str(exc).replace("\n", " ")[:180]
             last_error = f"{name}: {type(exc).__name__}"
-            logger.warning("Provider %s failed (%s). Trying next fallback...", name, type(exc).__name__)
+            logger.warning(
+                "Provider %s failed (%s: %s). Trying next fallback...",
+                name,
+                type(exc).__name__,
+                msg,
+            )
             continue
 
     logger.error("All LLM providers failed. Last error: %s", last_error)

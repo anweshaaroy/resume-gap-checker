@@ -2,7 +2,7 @@ import { Cpu, Database, Sparkles, Zap } from 'lucide-react';
 
 const PROVIDER_META = {
   groq: {
-    label: 'Groq Llama 3.3',
+    label: 'Groq AI',
     icon: Zap,
     classes: 'border-[#D7E2C2] bg-[#F3F6EC] text-[#3F6212]',
   },

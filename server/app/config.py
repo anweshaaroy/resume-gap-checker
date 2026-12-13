@@ -12,13 +12,13 @@ class Settings(BaseSettings):
     database_url: str = ""
 
     groq_api_key: str = ""
-    groq_model: str = "llama-3.3-70b-versatile"
+    groq_model: str = "openai/gpt-oss-120b"
 
     gemini_api_key: str = ""
     gemini_model: str = "gemini-2.5-flash"
 
     openrouter_api_key: str = ""
-    openrouter_model: str = "meta-llama/llama-3.3-70b-instruct:free"
+    openrouter_model: str = "google/gemma-4-31b-it:free"
 
     allowed_origins: str = "http://localhost:5173"
 
