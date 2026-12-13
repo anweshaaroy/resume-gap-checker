@@ -125,7 +125,7 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="flex h-screen overflow-hidden bg-slate-950 text-slate-100">
+    <div className="flex h-screen overflow-hidden bg-[#F6F3EE] text-stone-900">
       <HistorySidebar
         history={history}
         activeId={activeId}
@@ -146,15 +146,15 @@ export default function Dashboard() {
 
         <main className="flex-1 overflow-y-auto px-4 py-6 md:px-8 md:py-8">
           {error && (
-            <div className="mx-auto mb-5 flex max-w-5xl items-center justify-between gap-3 rounded-lg border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-300">
+            <div className="mx-auto mb-5 flex max-w-5xl items-center justify-between gap-3 rounded-lg border border-[#F3C8D1] bg-[#FDF2F4] px-4 py-3 text-sm text-[#9F1239]">
               <div className="flex items-center gap-2">
-                <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
+                <AlertCircle className="h-4 w-4 shrink-0" />
                 <span>{error}</span>
               </div>
               <button
                 type="button"
                 onClick={() => setError(null)}
-                className="rounded p-1 text-rose-300 hover:bg-rose-500/20"
+                className="rounded p-1 hover:bg-white/70"
                 aria-label="Dismiss error"
               >
                 <X className="h-4 w-4" />
@@ -170,12 +170,12 @@ export default function Dashboard() {
           )}
 
           {view === 'loading' && (
-            <div className="mx-auto flex max-w-3xl flex-col items-center justify-center rounded-xl border border-slate-800 bg-slate-900 px-6 py-20 text-center">
-              <Loader2 className="h-8 w-8 animate-spin text-emerald-400" />
-              <p className="mt-4 text-base font-medium text-slate-100">
+            <div className="mx-auto flex max-w-3xl flex-col items-center justify-center rounded-xl border border-[#E7E1D8] bg-white px-6 py-20 text-center shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
+              <Loader2 className="h-8 w-8 animate-spin text-[#C2410C]" />
+              <p className="mt-4 text-base font-medium text-stone-900">
                 Analyzing Resume &amp; Matching Keywords
               </p>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-stone-500">
                 Comparing skills, auditing sections, and crafting stronger bullet points...
               </p>
             </div>

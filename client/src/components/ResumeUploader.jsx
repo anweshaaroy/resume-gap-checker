@@ -81,18 +81,18 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
     <div className="mx-auto max-w-3xl">
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="text-xl font-semibold tracking-tight text-slate-100 md:text-2xl">
+          <h2 className="text-xl font-semibold tracking-tight text-stone-900 md:text-2xl">
             Check Your Resume Gap
           </h2>
-          <p className="mt-1 text-sm text-slate-400">
-            Upload your PDF resume and paste a target job description for an instant ATS breakdown.
+          <p className="mt-1 text-sm text-stone-600">
+            Upload your PDF resume and paste a target job description for a structured ATS review.
           </p>
         </div>
 
         <button
           type="button"
           onClick={handleLoadSample}
-          className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-medium text-emerald-400 transition hover:border-emerald-500/40 hover:bg-slate-800"
+          className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#E6B8A2] bg-[#FFF8F5] px-3 py-2 text-xs font-medium text-[#C2410C] transition hover:border-[#C2410C]/60 hover:bg-[#FFF1EB]"
         >
           <FlaskConical className="h-3.5 w-3.5" />
           Load Sample Resume &amp; JD
@@ -101,25 +101,25 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-5 rounded-xl border border-slate-800 bg-slate-900 p-5 md:p-6"
+        className="space-y-5 rounded-xl border border-[#E7E1D8] bg-white p-5 shadow-[0_1px_3px_rgba(28,25,23,0.04)] md:p-6"
       >
         {/* PDF Dropzone */}
         <div>
-          <label className="mb-2 block text-xs font-medium uppercase tracking-wider text-slate-400">
+          <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-stone-500">
             Resume PDF (Max 5 MB)
           </label>
 
           {file ? (
-            <div className="flex items-center justify-between rounded-lg border border-emerald-500/30 bg-emerald-500/5 px-4 py-3.5">
+            <div className="flex items-center justify-between rounded-lg border border-[#D7E2C2] bg-[#F3F6EC] px-4 py-3.5">
               <div className="flex min-w-0 items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white text-[#3F6212] ring-1 ring-[#D7E2C2]">
                   <FileCheck2 className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-medium text-slate-100">
+                  <p className="truncate text-sm font-medium text-stone-900">
                     {file.name}
                   </p>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-stone-600">
                     {formatFileSize(file.size)} · Ready to analyze
                   </p>
                 </div>
@@ -130,7 +130,7 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
                   setFile(null);
                   if (inputRef.current) inputRef.current.value = '';
                 }}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-400 transition hover:bg-slate-800 hover:text-rose-400"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-md text-stone-500 transition hover:bg-white hover:text-[#9F1239]"
                 aria-label="Remove file"
               >
                 <X className="h-4 w-4" />
@@ -155,18 +155,18 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
               }}
               className={`flex cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed px-6 py-9 text-center transition ${
                 dragActive
-                  ? 'border-emerald-400 bg-emerald-500/10'
-                  : 'border-slate-700 bg-slate-950/50 hover:border-slate-600 hover:bg-slate-800/40'
+                  ? 'border-[#C2410C] bg-[#FFF1EB]/70'
+                  : 'border-[#D6CEC2] bg-[#FAF8F4] hover:border-[#C2410C]/50 hover:bg-[#FFF8F5]'
               }`}
             >
-              <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-slate-900 text-slate-300">
+              <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-full border border-[#E7E1D8] bg-white text-[#C2410C] shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
                 <UploadCloud className="h-5 w-5" />
               </div>
-              <p className="text-sm font-medium text-slate-200">
+              <p className="text-sm font-medium text-stone-800">
                 Drag and drop your PDF resume here
               </p>
-              <p className="mt-1 text-xs text-slate-400">
-                or <span className="text-emerald-400">browse files</span> · PDF only, up to 5 MB
+              <p className="mt-1 text-xs text-stone-500">
+                or <span className="font-medium text-[#C2410C]">browse files</span> · PDF only, up to 5 MB
               </p>
               <input
                 ref={inputRef}
@@ -183,7 +183,7 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
         <div>
           <label
             htmlFor="job-role"
-            className="mb-2 block text-xs font-medium uppercase tracking-wider text-slate-400"
+            className="mb-2 block text-xs font-semibold uppercase tracking-wider text-stone-500"
           >
             Target Job Role
           </label>
@@ -194,7 +194,7 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
             value={jobRole}
             onChange={(e) => setJobRole(e.target.value)}
             placeholder="e.g., Backend Engineer, Full-Stack Developer"
-            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 outline-none transition focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/40"
+            className="w-full rounded-lg border border-[#D8D0C4] bg-[#FFFEFC] px-3.5 py-2.5 text-sm text-stone-900 placeholder-stone-400 outline-none transition focus:border-[#C2410C] focus:ring-2 focus:ring-[#C2410C]/15"
           />
         </div>
 
@@ -203,11 +203,11 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
           <div className="mb-2 flex items-center justify-between">
             <label
               htmlFor="job-description"
-              className="block text-xs font-medium uppercase tracking-wider text-slate-400"
+              className="block text-xs font-semibold uppercase tracking-wider text-stone-500"
             >
               Job Description
             </label>
-            <span className="text-[11px] tabular-nums text-slate-500">
+            <span className="text-[11px] tabular-nums text-stone-400">
               {jobDescription.trim().length} / 20,000
             </span>
           </div>
@@ -218,25 +218,25 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
             value={jobDescription}
             onChange={(e) => setJobDescription(e.target.value)}
             placeholder="Paste the full job description including responsibilities and required skills..."
-            className="w-full resize-y rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm leading-relaxed text-slate-100 placeholder-slate-500 outline-none transition focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/40"
+            className="w-full resize-y rounded-lg border border-[#D8D0C4] bg-[#FFFEFC] px-3.5 py-3 text-sm leading-relaxed text-stone-900 placeholder-stone-400 outline-none transition focus:border-[#C2410C] focus:ring-2 focus:ring-[#C2410C]/15"
           />
         </div>
 
         {validationError && (
-          <div className="flex items-start gap-2 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-300">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+          <div className="flex items-start gap-2 rounded-lg border border-[#F3C8D1] bg-[#FDF2F4] px-3.5 py-2.5 text-xs text-[#9F1239]">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{validationError}</span>
           </div>
         )}
 
-        <div className="flex items-center justify-between pt-1">
-          <p className="text-xs text-slate-500">
+        <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs text-stone-500">
             Files are parsed in memory and never stored publicly.
           </p>
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1C1917] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(28,25,23,0.12)] transition hover:bg-[#C2410C] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSubmitting ? 'Analyzing...' : 'Analyze Resume'}
             <ArrowRight className="h-4 w-4" />

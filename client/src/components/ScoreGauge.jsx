@@ -4,27 +4,27 @@ const PROVIDER_META = {
   groq: {
     label: 'Groq Llama 3.3',
     icon: Zap,
-    classes: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400',
+    classes: 'border-[#D7E2C2] bg-[#F3F6EC] text-[#3F6212]',
   },
   gemini: {
     label: 'Gemini Fallback',
     icon: Sparkles,
-    classes: 'border-sky-400/30 bg-sky-400/10 text-sky-400',
+    classes: 'border-[#C7DDF0] bg-[#F0F7FC] text-[#1E4E79]',
   },
   openrouter: {
     label: 'OpenRouter Fallback',
     icon: Cpu,
-    classes: 'border-amber-400/30 bg-amber-400/10 text-amber-400',
+    classes: 'border-[#F5DCB0] bg-[#FEF6E6] text-[#B45309]',
   },
   cache: {
     label: 'Instant Cache',
     icon: Database,
-    classes: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300',
+    classes: 'border-[#F6C8B6] bg-[#FFF1EB] text-[#C2410C]',
   },
   demo: {
     label: 'Demo Mode',
     icon: Sparkles,
-    classes: 'border-amber-400/30 bg-amber-400/10 text-amber-400',
+    classes: 'border-[#F6C8B6] bg-[#FFF1EB] text-[#C2410C]',
   },
 };
 
@@ -37,12 +37,18 @@ const BREAKDOWN_LABELS = [
 
 function getScorePalette(score) {
   if (score >= 75) {
-    return { stroke: '#10b981', text: 'text-emerald-400', bar: 'bg-emerald-500', verdict: 'Strong Match' };
+    return { stroke: '#C2410C', text: 'text-[#C2410C]', bar: 'bg-[#C2410C]', verdict: 'Strong Match' };
   }
   if (score >= 50) {
-    return { stroke: '#fbbf24', text: 'text-amber-400', bar: 'bg-amber-400', verdict: 'Moderate Match' };
+    return { stroke: '#B45309', text: 'text-[#B45309]', bar: 'bg-[#B45309]', verdict: 'Moderate Match' };
   }
-  return { stroke: '#f43f5e', text: 'text-rose-400', bar: 'bg-rose-500', verdict: 'Needs Work' };
+  return { stroke: '#9F1239', text: 'text-[#9F1239]', bar: 'bg-[#9F1239]', verdict: 'Needs Work' };
+}
+
+function getBarColor(score) {
+  if (score >= 75) return 'bg-[#4D7C0F]';
+  if (score >= 50) return 'bg-[#C2410C]';
+  return 'bg-[#9F1239]';
 }
 
 export default function ScoreGauge({ report }) {
@@ -59,11 +65,13 @@ export default function ScoreGauge({ report }) {
   const offset = circumference - (score / 100) * circumference;
 
   return (
-    <section className="rounded-xl border border-slate-800 bg-slate-900 p-5 md:p-6">
-      <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
+    <section className="rounded-xl border border-[#E7E1D8] bg-white p-5 shadow-[0_1px_3px_rgba(28,25,23,0.04)] md:p-6">
+      <div className="mb-5 flex flex-wrap items-start justify-between gap-3 border-b border-[#EFEAE2] pb-4">
         <div>
-          <h2 className="text-lg font-semibold text-slate-100">{report.job_role}</h2>
-          <p className="mt-0.5 text-xs text-slate-400">
+          <h2 className="text-lg font-semibold tracking-tight text-stone-900">
+            {report.job_role}
+          </h2>
+          <p className="mt-0.5 text-xs text-stone-500">
             {report.file_name} · Analyzed{' '}
             {new Date(report.created_at).toLocaleString(undefined, {
               month: 'short',
@@ -102,7 +110,7 @@ export default function ScoreGauge({ report }) {
                 cy={size / 2}
                 r={radius}
                 fill="none"
-                stroke="#1e293b"
+                stroke="#EFEAE2"
                 strokeWidth={strokeWidth}
               />
               <circle
@@ -122,28 +130,27 @@ export default function ScoreGauge({ report }) {
               <span className={`text-4xl font-bold tabular-nums ${palette.text}`}>
                 {score}
               </span>
-              <span className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
+              <span className="text-[11px] font-medium uppercase tracking-wider text-stone-500">
                 ATS Score
               </span>
             </div>
           </div>
-          <p className={`mt-2 text-xs font-medium ${palette.text}`}>{palette.verdict}</p>
+          <p className={`mt-2 text-xs font-semibold ${palette.text}`}>{palette.verdict}</p>
         </div>
 
         {/* Category Breakdown Bars */}
         <div className="space-y-4 md:col-span-8">
           {BREAKDOWN_LABELS.map(({ key, label }) => {
             const val = Math.max(0, Math.min(100, Number(breakdown[key]) || 0));
-            const barPalette = getScorePalette(val);
             return (
               <div key={key}>
                 <div className="mb-1.5 flex items-center justify-between text-xs">
-                  <span className="font-medium text-slate-300">{label}</span>
-                  <span className="font-semibold tabular-nums text-slate-200">{val}%</span>
+                  <span className="font-medium text-stone-700">{label}</span>
+                  <span className="font-semibold tabular-nums text-stone-900">{val}%</span>
                 </div>
-                <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+                <div className="h-2 w-full overflow-hidden rounded-full bg-[#EFEAE2]">
                   <div
-                    className={`h-full rounded-full transition-all duration-700 ease-out ${barPalette.bar}`}
+                    className={`h-full rounded-full transition-all duration-700 ease-out ${getBarColor(val)}`}
                     style={{ width: `${val}%` }}
                   />
                 </div>

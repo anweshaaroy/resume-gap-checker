@@ -5,10 +5,12 @@
 @layer base {
   body {
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: #f6f3ee;
+    color: #1c1917;
   }
 }
 
-/* Subtle dark scrollbars */
+/* Warm minimal scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -19,10 +21,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgb(51 65 85);
+  background: #d6cfc3;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgb(71 85 105);
+  background: #bfb6a7;
 }
