@@ -53,10 +53,67 @@ Rules:
 """
 
 
-def _build_user_prompt(resume_text: str, job_description: str, job_role: str) -> str:
+GENERAL_AUDIT_SYSTEM_PROMPT = """You are an expert academic & technical recruiter and ATS (Applicant Tracking System) evaluator.
+Evaluate the candidate's resume/CV for overall ATS readiness, clarity, and competitiveness for their chosen track (e.g., Summer Research Intern, SWE Intern, Data/ML Intern, or General ATS Check) WITHOUT requiring a corporate job description.
+Return ONLY valid JSON with NO markdown code fences and NO commentary outside the JSON object.
+
+Required exact JSON schema:
+{
+  "ats_score": <integer 0-100 representing overall ATS & recruiter readiness>,
+  "score_breakdown": {
+    "keyword_alignment": <integer 0-100 representing domain/technical keyword clarity>,
+    "skill_relevance": <integer 0-100 representing technical/research skill depth>,
+    "experience_fit": <integer 0-100 representing project/research/internship impact & metrics>,
+    "formatting_clarity": <integer 0-100 representing ATS-friendly structure & scannability>
+  },
+  "matched_skills": [<strong technical, research, or domain skills clearly demonstrated in the CV>],
+  "missing_keywords": [<recommended high-impact additions or missing signals for this track, e.g. "Quantified Metrics", "GitHub / Live Links", "Research Methodology", "Relevant Coursework", or core track tools>],
+  "section_audit": [
+    {
+      "section": "<Summary | Experience | Projects | Skills | Education>",
+      "status": "<good | needs_improvement | missing>",
+      "feedback": "<concise specific evaluation>",
+      "suggestions": ["<actionable improvement tip>"]
+    }
+  ],
+  "bullet_rewrites": [
+    {
+      "before": "<weak bullet quoted or paraphrased from resume>",
+      "after": "<strong rewritten bullet with action verb, concrete method/stack, and realistic measurable outcome>",
+      "reason": "<brief explanation of why the rewrite is stronger for recruiters or professors>"
+    }
+  ]
+}
+
+Rules:
+- Score honestly based on actual evidence in the CV.
+- Include all 5 core sections in section_audit: Summary, Experience, Projects, Skills, Education.
+- Provide 2 to 4 high-impact bullet_rewrites.
+- Do NOT invent fake employers, publications, or degrees.
+"""
+
+
+def _build_user_prompt(
+    resume_text: str,
+    job_description: str,
+    job_role: str,
+    mode: str = "jd_match",
+    track: str = "",
+) -> str:
     # Keep prompts bounded to protect free-tier token limits
     resume_clip = resume_text[:12000]
-    jd_clip = job_description[:8000]
+    jd_clip = (job_description or "")[:8000]
+
+    if mode == "general_audit":
+        goal = track.strip() or job_role.strip() or "General ATS Readiness"
+        focus_block = f"\n--- FOCUS NOTE ---\n{jd_clip}\n" if jd_clip.strip() else ""
+        return (
+            f"AUDIT TRACK / GOAL: {goal}\n"
+            f"{focus_block}\n"
+            f"--- RESUME / CV TEXT ---\n{resume_clip}\n\n"
+            "Return ONLY the JSON object matching the required schema."
+        )
+
     return (
         f"TARGET JOB ROLE: {job_role}\n\n"
         f"--- JOB DESCRIPTION ---\n{jd_clip}\n\n"
@@ -90,7 +147,7 @@ def _validate_payload(raw_text: str) -> dict:
     return validated.model_dump()
 
 
-async def _call_groq(user_prompt: str) -> str:
+async def _call_groq(system_prompt: str, user_prompt: str) -> str:
     settings = get_settings()
     if not settings.groq_api_key:
         raise RuntimeError("GROQ_API_KEY is not configured.")
@@ -100,26 +157,26 @@ async def _call_groq(user_prompt: str) -> str:
         client.chat.completions.create(
             model=settings.groq_model,
             messages=[
-                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
             ],
             temperature=0.2,
-            max_tokens=2048,
+            max_tokens=3072,
             response_format={"type": "json_object"},
         ),
-        timeout=20,
+        timeout=25,
     )
     return completion.choices[0].message.content or ""
 
 
-def _call_gemini_sync(user_prompt: str, api_key: str, model: str) -> str:
+def _call_gemini_sync(system_prompt: str, user_prompt: str, api_key: str, model: str) -> str:
     from google import genai
     from google.genai import types
 
     client = genai.Client(api_key=api_key)
     response = client.models.generate_content(
         model=model,
-        contents=f"{SYSTEM_PROMPT}\n\n{user_prompt}",
+        contents=f"{system_prompt}\n\n{user_prompt}",
         config=types.GenerateContentConfig(
             temperature=0.2,
             response_mime_type="application/json",
@@ -128,7 +185,7 @@ def _call_gemini_sync(user_prompt: str, api_key: str, model: str) -> str:
     return response.text or ""
 
 
-async def _call_gemini(user_prompt: str) -> str:
+async def _call_gemini(system_prompt: str, user_prompt: str) -> str:
     settings = get_settings()
     if not settings.gemini_api_key:
         raise RuntimeError("GEMINI_API_KEY is not configured.")
@@ -136,6 +193,7 @@ async def _call_gemini(user_prompt: str) -> str:
     return await asyncio.wait_for(
         asyncio.to_thread(
             _call_gemini_sync,
+            system_prompt,
             user_prompt,
             settings.gemini_api_key,
             settings.gemini_model,
@@ -144,7 +202,7 @@ async def _call_gemini(user_prompt: str) -> str:
     )
 
 
-async def _call_openrouter(user_prompt: str) -> str:
+async def _call_openrouter(system_prompt: str, user_prompt: str) -> str:
     settings = get_settings()
     if not settings.openrouter_api_key:
         raise RuntimeError("OPENROUTER_API_KEY is not configured.")
@@ -157,11 +215,11 @@ async def _call_openrouter(user_prompt: str) -> str:
     payload = {
         "model": settings.openrouter_model,
         "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt},
         ],
         "temperature": 0.2,
-        "max_tokens": 2048,
+        "max_tokens": 3072,
     }
 
     async with httpx.AsyncClient(timeout=30.0) as client:
@@ -177,11 +235,20 @@ async def _call_openrouter(user_prompt: str) -> str:
 
 async def analyze_with_fallback(
     resume_text: str,
-    job_description: str,
+    job_description: str = "",
     job_role: str = "Target Role",
+    mode: str = "jd_match",
+    track: str = "",
 ) -> tuple[dict, str]:
     """Run Groq -> Gemini -> OpenRouter fallback chain and return (validated_dict, provider_used)."""
-    user_prompt = _build_user_prompt(resume_text, job_description, job_role)
+    system_prompt = GENERAL_AUDIT_SYSTEM_PROMPT if mode == "general_audit" else SYSTEM_PROMPT
+    user_prompt = _build_user_prompt(
+        resume_text=resume_text,
+        job_description=job_description,
+        job_role=job_role,
+        mode=mode,
+        track=track,
+    )
 
     providers = [
         ("groq", _call_groq),
@@ -192,7 +259,7 @@ async def analyze_with_fallback(
     last_error: str | None = None
     for name, fn in providers:
         try:
-            raw_text = await fn(user_prompt)
+            raw_text = await fn(system_prompt, user_prompt)
             validated = _validate_payload(raw_text)
             logger.info("Resume analysis succeeded using provider=%s", name)
             return validated, name

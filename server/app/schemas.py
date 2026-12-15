@@ -65,6 +65,7 @@ class AnalysisResponse(AnalysisPayload):
     id: int
     file_name: str
     job_role: str
+    analysis_mode: Literal["jd_match", "general_audit"] = "jd_match"
     input_hash: str
     provider_used: str
     cached_from: str | None = None

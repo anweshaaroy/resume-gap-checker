@@ -1,3 +1,5 @@
+from typing import Literal
+
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile, status
 from sqlalchemy import desc, func, select
 from sqlalchemy.exc import IntegrityError
@@ -32,6 +34,7 @@ def _to_analysis_response(
         id=record.id,
         file_name=record.file_name,
         job_role=record.job_role,
+        analysis_mode=data.get("analysis_mode", "jd_match"),
         input_hash=record.input_hash,
         ats_score=record.ats_score,
         score_breakdown=data["score_breakdown"],
@@ -54,8 +57,10 @@ async def health_check() -> dict[str, str]:
 @router.post("/analyze", response_model=AnalysisResponse)
 async def analyze_resume(
     file: UploadFile = File(...),
-    job_description: str = Form(...),
-    job_role: str = Form("Target Role"),
+    job_description: str = Form(""),
+    job_role: str = Form(""),
+    mode: Literal["jd_match", "general_audit"] = Form("jd_match"),
+    track: str = Form(""),
     db: AsyncSession = Depends(get_db),
 ) -> AnalysisResponse:
     settings = get_settings()
@@ -68,20 +73,24 @@ async def analyze_resume(
             detail="Only PDF files (.pdf) are supported.",
         )
 
-    # Validate JD length
-    jd_clean = job_description.strip()
-    if len(jd_clean) < settings.min_jd_chars:
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail=f"Job description must be at least {settings.min_jd_chars} characters.",
-        )
+    # Validate JD / Focus note by mode
+    jd_clean = (job_description or "").strip()
+    track_clean = (track or "").strip()[:100]
+    if mode == "jd_match":
+        if len(jd_clean) < settings.min_jd_chars:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail=f"Job description must be at least {settings.min_jd_chars} characters.",
+            )
+        role_clean = (job_role or "").strip()[:150] or "Target Role"
+    else:
+        role_clean = (job_role or "").strip()[:150] or track_clean or "General CV Audit"
+
     if len(jd_clean) > settings.max_jd_chars:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail=f"Job description must not exceed {settings.max_jd_chars} characters.",
+            detail=f"Input must not exceed {settings.max_jd_chars} characters.",
         )
-
-    role_clean = (job_role or "Target Role").strip()[:150] or "Target Role"
 
     # Read file in memory with size cap
     pdf_bytes = await file.read(settings.max_upload_bytes + 1)
@@ -100,8 +109,13 @@ async def analyze_resume(
             detail=str(exc),
         ) from exc
 
-    # SHA-256 cache lookup
-    input_hash = compute_input_hash(resume_text, jd_clean)
+    # SHA-256 cache lookup (isolated by mode + track)
+    input_hash = compute_input_hash(
+        resume_text,
+        jd_clean,
+        mode=mode,
+        track=track_clean,
+    )
     existing_result = await db.execute(
         select(ResumeAnalysis).where(ResumeAnalysis.input_hash == input_hash)
     )
@@ -114,7 +128,10 @@ async def analyze_resume(
         resume_text=resume_text,
         job_description=jd_clean,
         job_role=role_clean,
+        mode=mode,
+        track=track_clean,
     )
+    analysis_dict["analysis_mode"] = mode
 
     record = ResumeAnalysis(
         input_hash=input_hash,

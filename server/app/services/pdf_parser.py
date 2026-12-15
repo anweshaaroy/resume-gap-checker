@@ -58,9 +58,21 @@ def normalize_for_hash(text: str) -> str:
     return _WHITESPACE_RE.sub(" ", lowered).strip()
 
 
-def compute_input_hash(resume_text: str, job_description: str) -> str:
-    """Deterministic 64-char SHA-256 hex digest from normalized resume + JD."""
+def compute_input_hash(
+    resume_text: str,
+    job_description: str = "",
+    *,
+    mode: str = "jd_match",
+    track: str = "",
+) -> str:
+    """Deterministic 64-char SHA-256 hex digest isolated by analysis mode."""
     resume_norm = normalize_for_hash(resume_text)
     jd_norm = normalize_for_hash(job_description)
-    payload = f"{resume_norm}\n---\n{jd_norm}".encode("utf-8")
+
+    if mode == "general_audit":
+        track_norm = normalize_for_hash(track or "general")
+        payload = f"general_audit\n---\n{track_norm}\n---\n{resume_norm}\n---\n{jd_norm}".encode("utf-8")
+    else:
+        payload = f"{resume_norm}\n---\n{jd_norm}".encode("utf-8")
+
     return hashlib.sha256(payload).hexdigest()
