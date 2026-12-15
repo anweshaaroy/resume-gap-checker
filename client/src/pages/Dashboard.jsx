@@ -253,7 +253,7 @@ export default function Dashboard() {
 
       <footer className="no-print border-t border-[#E7E1D8] bg-[#FFFEFC]/80 py-4">
         <p className="mx-auto max-w-7xl px-4 text-center text-xs text-stone-500 sm:px-6 lg:px-8">
-          Resume Gap Checker · In-Memory PDF Parsing · Multi-LLM Fallback (Groq · Gemini · OpenRouter)
+          Resume Gap Checker · Private In-Memory PDF Analysis
         </p>
       </footer>
     </div>

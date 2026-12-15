@@ -131,16 +131,11 @@ export default function HistoryView({
       {/* Role Score Comparison (when 2+ scans exist) */}
       {history.length >= 2 && (
         <div className="rounded-2xl border border-[#E7E1D8] bg-white p-5 shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
-          <div className="mb-3.5 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <BarChart3 className="h-4 w-4 text-[#C2410C]" />
-              <h3 className="text-sm font-semibold text-stone-900">
-                Role Score Comparison
-              </h3>
-            </div>
-            <span className="text-[11px] text-stone-500">
-              Click any role to open report
-            </span>
+          <div className="mb-3.5 flex items-center gap-2">
+            <BarChart3 className="h-4 w-4 text-[#C2410C]" />
+            <h3 className="text-sm font-semibold text-stone-900">
+              Role Score Comparison
+            </h3>
           </div>
 
           <div className="space-y-2.5">
