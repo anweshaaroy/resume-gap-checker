@@ -233,6 +233,7 @@ export default function Dashboard() {
               <SkillGapCard
                 matchedSkills={report.matched_skills}
                 missingKeywords={report.missing_keywords}
+                analysisMode={report.analysis_mode}
               />
             )}
 

@@ -1,7 +1,14 @@
 import { useState } from 'react';
 import { Check, CheckCircle2, Copy, XCircle } from 'lucide-react';
 
-export default function SkillGapCard({ matchedSkills = [], missingKeywords = [] }) {
+export default function SkillGapCard({
+  matchedSkills = [],
+  missingKeywords = [],
+  analysisMode = 'jd_match',
+}) {
+  const isGeneral = analysisMode === 'general_audit';
+  const leftTitle = isGeneral ? 'Detected Strengths' : 'Matched Skills';
+  const rightTitle = isGeneral ? 'Recommended Additions' : 'Missing Keywords';
   const [copiedKey, setCopiedKey] = useState(null);
 
   async function handleCopy(text, key) {
@@ -21,7 +28,7 @@ export default function SkillGapCard({ matchedSkills = [], missingKeywords = [] 
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4 text-[#4D7C0F]" />
-            <h3 className="text-sm font-semibold text-stone-900">Matched Skills</h3>
+            <h3 className="text-sm font-semibold text-stone-900">{leftTitle}</h3>
           </div>
           <span className="rounded-md border border-[#D7E2C2] bg-[#F3F6EC] px-2 py-0.5 text-xs font-semibold tabular-nums text-[#3F6212]">
             {matchedSkills.length}
@@ -49,7 +56,7 @@ export default function SkillGapCard({ matchedSkills = [], missingKeywords = [] 
         <div className="mb-4 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <XCircle className="h-4 w-4 text-[#9F1239]" />
-            <h3 className="text-sm font-semibold text-stone-900">Missing Keywords</h3>
+            <h3 className="text-sm font-semibold text-stone-900">{rightTitle}</h3>
             <span className="rounded-md border border-[#F3C8D1] bg-[#FDF2F4] px-2 py-0.5 text-xs font-semibold tabular-nums text-[#9F1239]">
               {missingKeywords.length}
             </span>

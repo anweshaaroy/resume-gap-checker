@@ -1,5 +1,12 @@
 export const SAMPLE_JOB_ROLE = 'Backend Engineer';
 
+export const INTERN_TRACK_PRESETS = [
+  'Summer Research Intern',
+  'SWE / Tech Intern',
+  'Data / ML Intern',
+  'General ATS Check',
+];
+
 export const SAMPLE_JOB_DESCRIPTION = `We are seeking a Backend Engineer to design and scale high-throughput REST APIs using Python and FastAPI.
 
 Key Responsibilities:
@@ -198,7 +205,80 @@ const KNOWN_SKILLS = [
   'System Design',
 ];
 
-export function buildDemoReport({ fileName, jobRole, jobDescription }) {
+export function buildDemoReport({ fileName, jobRole, jobDescription, mode = 'jd_match', track = '' }) {
+  if (mode === 'general_audit') {
+    const selectedTrack = track || jobRole?.trim() || 'Summer Research Intern';
+    return {
+      id: Date.now(),
+      file_name: fileName || 'resume.pdf',
+      job_role: selectedTrack,
+      analysis_mode: 'general_audit',
+      input_hash: `demo_${Math.random().toString(16).slice(2, 18)}`,
+      ats_score: 79,
+      score_breakdown: {
+        keyword_alignment: 80,
+        skill_relevance: 84,
+        experience_fit: 74,
+        formatting_clarity: 78,
+      },
+      matched_skills: ['Python', 'Research Projects', 'Git', 'Algorithms', 'Technical Writing'],
+      missing_keywords: [
+        'Quantified Results',
+        'GitHub / Live Links',
+        'Research Methodology',
+        'Relevant Coursework',
+      ],
+      section_audit: [
+        {
+          section: 'Summary',
+          status: 'needs_improvement',
+          feedback: `Add a 2-3 line academic/career objective tailored to ${selectedTrack}.`,
+          suggestions: ['State your degree, graduation year, and core research or engineering focus.'],
+        },
+        {
+          section: 'Experience',
+          status: 'good',
+          feedback: 'Relevant technical experience with clear structure.',
+          suggestions: ['Add measurable benchmarks, latency, or dataset scale to key bullets.'],
+        },
+        {
+          section: 'Projects',
+          status: 'needs_improvement',
+          feedback: 'Projects describe tools used but can better highlight methodology and outcomes.',
+          suggestions: ['Include GitHub repository links and evaluation metrics for each project.'],
+        },
+        {
+          section: 'Skills',
+          status: 'good',
+          feedback: 'Skills are easy for ATS parsers and reviewers to scan.',
+          suggestions: ['Group into Languages, Frameworks, Research/ML Tools, and Databases.'],
+        },
+        {
+          section: 'Education',
+          status: 'good',
+          feedback: 'Degree and timeline are clearly formatted.',
+          suggestions: ['Include GPA (if strong) and 3-4 relevant upper-level courses.'],
+        },
+      ],
+      bullet_rewrites: [
+        {
+          before: 'Built a machine learning model for text classification.',
+          after: 'Trained and evaluated a transformer-based text classifier in PyTorch across 25k samples, improving F1 score by 11% over baseline.',
+          reason: 'Highlights methodology, dataset scale, and measurable evaluation metric.',
+        },
+        {
+          before: 'Worked on backend project with team.',
+          after: 'Designed modular REST APIs in FastAPI and PostgreSQL, automating unit tests and cutting setup time by 40%.',
+          reason: 'Shows individual technical ownership and concrete engineering outcome.',
+        },
+      ],
+      provider_used: 'demo',
+      cached_from: null,
+      cache_hit: false,
+      created_at: new Date().toISOString(),
+    };
+  }
+
   const jdLower = (jobDescription || '').toLowerCase();
   const detected = KNOWN_SKILLS.filter((skill) =>
     jdLower.includes(skill.toLowerCase())
@@ -223,6 +303,7 @@ export function buildDemoReport({ fileName, jobRole, jobDescription }) {
     id: Date.now(),
     file_name: fileName || 'resume.pdf',
     job_role: jobRole?.trim() || 'Target Role',
+    analysis_mode: 'jd_match',
     input_hash: `demo_${Math.random().toString(16).slice(2, 18)}`,
     ats_score: atsScore,
     score_breakdown: {

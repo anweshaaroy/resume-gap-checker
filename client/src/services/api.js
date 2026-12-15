@@ -130,11 +130,19 @@ export async function deleteHistory(id) {
   }
 }
 
-export async function analyzeResume({ file, jobRole, jobDescription }) {
+export async function analyzeResume({
+  file,
+  jobRole = '',
+  jobDescription = '',
+  mode = 'jd_match',
+  track = '',
+}) {
   const formData = new FormData();
   formData.append('file', file);
-  formData.append('job_role', jobRole?.trim() || 'Target Role');
-  formData.append('job_description', jobDescription.trim());
+  formData.append('mode', mode);
+  formData.append('track', track || '');
+  formData.append('job_role', jobRole?.trim() || '');
+  formData.append('job_description', (jobDescription || '').trim());
 
   try {
     const res = await fetch(buildUrl('/api/analyze'), {
@@ -158,6 +166,8 @@ export async function analyzeResume({ file, jobRole, jobDescription }) {
       fileName: file?.name,
       jobRole,
       jobDescription,
+      mode,
+      track,
     });
     const updated = [demoReport, ...loadDemoReports()];
     saveDemoReports(updated);
