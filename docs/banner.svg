@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Resume Gap Checker Banner">
+  <defs>
+    <linearGradient id="canvasGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF8F4" />
+      <stop offset="60%" stop-color="#F6F3EE" />
+      <stop offset="100%" stop-color="#FFF3EC" />
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C2410C" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#1C1917" flood-opacity="0.06" />
+    </filter>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect width="1200" height="300" rx="18" fill="url(#canvasGrad)" />
+  <rect x="1" y="1" width="1198" height="298" rx="17" fill="none" stroke="#E7E1D8" stroke-width="1.5" />
+
+  <!-- Subtle decorative warm glow (top-right) -->
+  <circle cx="1090" cy="40" r="140" fill="#C2410C" opacity="0.04" />
+  <circle cx="80" cy="270" r="110" fill="#4D7C0F" opacity="0.035" />
+
+  <!-- Left Content -->
+  <!-- Brand Mark -->
+  <rect x="68" y="54" width="38" height="38" rx="10" fill="#FFF1EB" stroke="#F6C8B6" stroke-width="1" />
+  <path d="M81 65h9l5 5v11a2 2 0 0 1-2 2H81a2 2 0 0 1-2-2V67a2 2 0 0 1 2-2z" fill="none" stroke="#C2410C" stroke-width="1.8" stroke-linejoin="round" />
+  <path d="M90 65v5h5" fill="none" stroke="#C2410C" stroke-width="1.8" stroke-linejoin="round" />
+  <path d="M83 76l2.5 2.5 5-5" fill="none" stroke="#C2410C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+
+  <text x="118" y="78" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="1.4" fill="#C2410C">ATS STUDIO</text>
+
+  <!-- Main Heading -->
+  <text x="68" y="138" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="46" font-weight="800" letter-spacing="-1.2" fill="#1C1917">Resume Gap Checker</text>
+
+  <!-- Subtitle -->
+  <text x="68" y="175" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="18" font-weight="400" fill="#57534E">AI Resume Analyzer, JD Matcher &amp; Standalone CV Audit</text>
+
+  <!-- Moderate Feature Pills -->
+  <rect x="68" y="206" width="154" height="30" rx="15" fill="#F3F6EC" stroke="#D7E2C2" stroke-width="1" />
+  <text x="145" y="225" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#3F6212">JD &amp; Intern Audits</text>
+
+  <rect x="232" y="206" width="134" height="30" rx="15" fill="#FFFFFF" stroke="#E7E1D8" stroke-width="1" />
+  <text x="299" y="225" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#44403C">SHA-256 Cache</text>
+
+  <rect x="376" y="206" width="156" height="30" rx="15" fill="#FFFFFF" stroke="#E7E1D8" stroke-width="1" />
+  <text x="454" y="225" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#44403C">Multi-LLM Fallback</text>
+
+  <!-- Right Mini Preview Card -->
+  <g filter="url(#cardShadow)">
+    <rect x="770" y="44" width="362" height="212" rx="16" fill="#FFFFFF" stroke="#E7E1D8" stroke-width="1" />
+  </g>
+
+  <!-- Mini Card Header -->
+  <text x="796" y="76" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1C1917">ATS Match Overview</text>
+  <rect x="1032" y="60" width="76" height="22" rx="11" fill="#F3F6EC" stroke="#D7E2C2" stroke-width="1" />
+  <text x="1070" y="75" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#3F6212">Strong</text>
+
+  <line x1="796" y1="92" x2="1106" y2="92" stroke="#EFEAE2" stroke-width="1" />
+
+  <!-- Mini Score Ring -->
+  <circle cx="848" cy="166" r="42" fill="none" stroke="#EFEAE2" stroke-width="9" />
+  <circle cx="848" cy="166" r="42" fill="none" stroke="url(#ringGrad)" stroke-width="9" stroke-linecap="round" stroke-dasharray="221 264" transform="rotate(-90 848 166)" />
+  <text x="848" y="171" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="24" font-weight="800" fill="#C2410C">84</text>
+  <text x="848" y="187" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" letter-spacing="0.8" fill="#78716C">SCORE</text>
+
+  <!-- Mini Progress Bars -->
+  <text x="916" y="126" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#57534E">Keywords</text>
+  <text x="1104" y="126" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#1C1917">86%</text>
+  <rect x="916" y="133" width="188" height="6" rx="3" fill="#EFEAE2" />
+  <rect x="916" y="133" width="162" height="6" rx="3" fill="#4D7C0F" />
+
+  <text x="916" y="164" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#57534E">Skills Fit</text>
+  <text x="1104" y="164" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#1C1917">82%</text>
+  <rect x="916" y="171" width="188" height="6" rx="3" fill="#EFEAE2" />
+  <rect x="916" y="171" width="154" height="6" rx="3" fill="#4D7C0F" />
+
+  <text x="916" y="202" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#57534E">Impact</text>
+  <text x="1104" y="202" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#1C1917">78%</text>
+  <rect x="916" y="209" width="188" height="6" rx="3" fill="#EFEAE2" />
+  <rect x="916" y="209" width="146" height="6" rx="3" fill="#C2410C" />
+</svg>
