@@ -138,9 +138,6 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
           <h2 className="mt-3 text-3xl font-semibold leading-tight tracking-tight text-stone-900 md:text-[2.15rem]">
             Benchmark your resume against any role.
           </h2>
-          <p className="mt-2.5 text-sm leading-relaxed text-stone-600">
-            Analyze keyword alignment against a job description, or run a standalone ATS readiness audit for internships, research, and full-time roles.
-          </p>
         </div>
 
         {/* 3-Step Indicator */}
