@@ -35,14 +35,29 @@ const BREAKDOWN_LABELS = [
   { key: 'formatting_clarity', label: 'Formatting' },
 ];
 
-function getScorePalette(score) {
+function getScorePalette(score, isGeneral = false) {
   if (score >= 75) {
-    return { stroke: '#C2410C', text: 'text-[#C2410C]', bar: 'bg-[#C2410C]', verdict: 'Strong Match' };
+    return {
+      stroke: '#C2410C',
+      text: 'text-[#C2410C]',
+      bar: 'bg-[#C2410C]',
+      verdict: isGeneral ? 'Strong Profile' : 'Strong Match',
+    };
   }
   if (score >= 50) {
-    return { stroke: '#B45309', text: 'text-[#B45309]', bar: 'bg-[#B45309]', verdict: 'Moderate Match' };
+    return {
+      stroke: '#B45309',
+      text: 'text-[#B45309]',
+      bar: 'bg-[#B45309]',
+      verdict: isGeneral ? 'Moderate Profile' : 'Moderate Match',
+    };
   }
-  return { stroke: '#9F1239', text: 'text-[#9F1239]', bar: 'bg-[#9F1239]', verdict: 'Needs Work' };
+  return {
+    stroke: '#9F1239',
+    text: 'text-[#9F1239]',
+    bar: 'bg-[#9F1239]',
+    verdict: 'Needs Work',
+  };
 }
 
 function getBarColor(score) {
@@ -52,8 +67,9 @@ function getBarColor(score) {
 }
 
 export default function ScoreGauge({ report }) {
+  const isGeneral = report.analysis_mode === 'general_audit';
   const score = Math.max(0, Math.min(100, Number(report.ats_score) || 0));
-  const palette = getScorePalette(score);
+  const palette = getScorePalette(score, isGeneral);
   const breakdown = report.score_breakdown || {};
   const provider = PROVIDER_META[report.provider_used] || PROVIDER_META.demo;
   const ProviderIcon = provider.icon;
@@ -141,11 +157,13 @@ export default function ScoreGauge({ report }) {
         {/* Category Breakdown Bars */}
         <div className="space-y-4 md:col-span-8">
           {BREAKDOWN_LABELS.map(({ key, label }) => {
+            const displayLabel =
+              isGeneral && key === 'keyword_alignment' ? 'Keyword Clarity' : label;
             const val = Math.max(0, Math.min(100, Number(breakdown[key]) || 0));
             return (
               <div key={key}>
                 <div className="mb-1.5 flex items-center justify-between text-xs">
-                  <span className="font-medium text-stone-700">{label}</span>
+                  <span className="font-medium text-stone-700">{displayLabel}</span>
                   <span className="font-semibold tabular-nums text-stone-900">{val}%</span>
                 </div>
                 <div className="h-2 w-full overflow-hidden rounded-full bg-[#EFEAE2]">

@@ -18,10 +18,11 @@ const STATUS_STYLE = {
   },
 };
 
-function buildQuickWins(sections = [], missingKeywords = []) {
+function buildQuickWins(sections = [], missingKeywords = [], analysisMode = 'jd_match') {
   const wins = [];
   const missingSections = sections.filter((s) => s.status === 'missing');
   const weakSections = sections.filter((s) => s.status === 'needs_improvement');
+  const isGeneral = analysisMode === 'general_audit';
 
   if (missingSections.length > 0) {
     wins.push(
@@ -30,7 +31,9 @@ function buildQuickWins(sections = [], missingKeywords = []) {
   }
   if (missingKeywords.length > 0) {
     wins.push(
-      `Weave in top missing keywords you genuinely know: ${missingKeywords.slice(0, 3).join(', ')}.`
+      isGeneral
+        ? `Address top recommended additions: ${missingKeywords.slice(0, 3).join(', ')}.`
+        : `Weave in top missing keywords you genuinely know: ${missingKeywords.slice(0, 3).join(', ')}.`
     );
   }
   if (weakSections.length > 0) {
@@ -44,9 +47,13 @@ function buildQuickWins(sections = [], missingKeywords = []) {
   return wins.slice(0, 3);
 }
 
-export default function SectionAudit({ sections = [], missingKeywords = [] }) {
+export default function SectionAudit({
+  sections = [],
+  missingKeywords = [],
+  analysisMode = 'jd_match',
+}) {
   const isOdd = sections.length % 2 === 1;
-  const quickWins = buildQuickWins(sections, missingKeywords);
+  const quickWins = buildQuickWins(sections, missingKeywords, analysisMode);
 
   return (
     <section className="rounded-xl border border-[#E7E1D8] bg-white p-5 shadow-[0_1px_3px_rgba(28,25,23,0.04)] md:p-6">

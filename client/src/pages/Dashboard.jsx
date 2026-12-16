@@ -241,6 +241,7 @@ export default function Dashboard() {
               <SectionAudit
                 sections={report.section_audit}
                 missingKeywords={report.missing_keywords}
+                analysisMode={report.analysis_mode}
               />
             )}
 
