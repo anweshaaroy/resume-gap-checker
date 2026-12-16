@@ -133,13 +133,13 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
       <div className="space-y-6 lg:col-span-5">
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F6C8B6] bg-[#FFF1EB] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#C2410C]">
-            ATS Studio
+            ATS Evaluation
           </span>
           <h2 className="mt-3 text-3xl font-semibold leading-tight tracking-tight text-stone-900 md:text-[2.15rem]">
-            Measure your resume against any role.
+            Benchmark your resume against any role.
           </h2>
           <p className="mt-2.5 text-sm leading-relaxed text-stone-600">
-            Match against a specific job description or run a standalone CV audit for summer research &amp; internship applications.
+            Analyze keyword alignment against a job description, or run a standalone ATS readiness audit for internships, research, and full-time roles.
           </p>
         </div>
 
@@ -157,7 +157,7 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
             ) : (
               <span className="text-[10px] font-bold text-[#C2410C]">1</span>
             )}
-            Upload PDF
+            Upload Resume
           </span>
           <span className="text-stone-400">→</span>
           <span
@@ -172,12 +172,12 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
             ) : (
               <span className="text-[10px] font-bold text-[#C2410C]">2</span>
             )}
-            {mode === 'general_audit' ? 'Choose Track' : 'Paste JD'}
+            {mode === 'general_audit' ? 'Select Track' : 'Add Job Details'}
           </span>
           <span className="text-stone-400">→</span>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E7E1D8] bg-white px-2.5 py-1 font-medium text-stone-500">
             <span className="text-[10px] font-bold text-[#C2410C]">3</span>
-            ATS Plan
+            ATS Report
           </span>
         </div>
 
@@ -257,7 +257,7 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
                 Drop your PDF resume here
               </p>
               <p className="mt-1 text-xs text-stone-500">
-                or <span className="font-medium text-[#C2410C]">browse from computer</span>
+                or <span className="font-medium text-[#C2410C]">browse from your device</span>
               </p>
               <input
                 ref={inputRef}
