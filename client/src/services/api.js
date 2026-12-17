@@ -2,6 +2,23 @@ import { INITIAL_DEMO_REPORTS, buildDemoReport } from '../data/sampleData.js';
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
 const DEMO_STORAGE_KEY = 'rgc_demo_history_v1';
+const CLIENT_ID_STORAGE_KEY = 'rgc_client_id_v1';
+
+function getClientId() {
+  try {
+    let id = localStorage.getItem(CLIENT_ID_STORAGE_KEY);
+    if (!id) {
+      id =
+        typeof crypto !== 'undefined' && crypto.randomUUID
+          ? crypto.randomUUID()
+          : `rgc_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+      localStorage.setItem(CLIENT_ID_STORAGE_KEY, id);
+    }
+    return id;
+  } catch {
+    return 'anonymous_session';
+  }
+}
 
 class ApiError extends Error {
   constructor(message, status) {
@@ -68,7 +85,9 @@ function delay(ms) {
 
 export async function getHistory(limit = 50, offset = 0) {
   try {
-    const res = await fetch(buildUrl(`/api/history?limit=${limit}&offset=${offset}`));
+    const res = await fetch(buildUrl(`/api/history?limit=${limit}&offset=${offset}`), {
+      headers: { 'X-Client-Id': getClientId() },
+    });
     if (isProxyOrNetworkFailure(res)) {
       throw new TypeError('Backend offline');
     }
@@ -90,7 +109,9 @@ export async function getHistory(limit = 50, offset = 0) {
 
 export async function getHistoryById(id) {
   try {
-    const res = await fetch(buildUrl(`/api/history/${id}`));
+    const res = await fetch(buildUrl(`/api/history/${id}`), {
+      headers: { 'X-Client-Id': getClientId() },
+    });
     if (isProxyOrNetworkFailure(res)) {
       throw new TypeError('Backend offline');
     }
@@ -114,6 +135,7 @@ export async function deleteHistory(id) {
   try {
     const res = await fetch(buildUrl(`/api/history/${id}`), {
       method: 'DELETE',
+      headers: { 'X-Client-Id': getClientId() },
     });
     if (isProxyOrNetworkFailure(res)) {
       throw new TypeError('Backend offline');
@@ -147,6 +169,7 @@ export async function analyzeResume({
   try {
     const res = await fetch(buildUrl('/api/analyze'), {
       method: 'POST',
+      headers: { 'X-Client-Id': getClientId() },
       body: formData,
     });
     if (isProxyOrNetworkFailure(res)) {

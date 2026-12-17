@@ -20,10 +20,12 @@ class ResumeAnalysis(Base):
     __table_args__ = (
         CheckConstraint("ats_score >= 0 AND ats_score <= 100", name="ck_ats_score_range"),
         Index("idx_resume_analyses_created_at", "created_at"),
+        Index("idx_resume_analyses_client_created", "client_id", "created_at"),
     )
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
-    input_hash: Mapped[str] = mapped_column(String(64), unique=True, nullable=False)
+    client_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    input_hash: Mapped[str] = mapped_column(String(64), nullable=False)
     file_name: Mapped[str] = mapped_column(String(255), nullable=False)
     job_role: Mapped[str] = mapped_column(String(150), nullable=False, default="Target Role")
     ats_score: Mapped[int] = mapped_column(Integer, nullable=False)

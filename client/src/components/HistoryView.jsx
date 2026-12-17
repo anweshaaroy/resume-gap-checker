@@ -77,14 +77,9 @@ export default function HistoryView({
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h2 className="text-2xl font-semibold tracking-tight text-stone-900">
-            Saved Evaluations
-          </h2>
-          <p className="mt-1 text-sm text-stone-600">
-            Revisit previous ATS scores, compare target roles, or remove old reports.
-          </p>
-        </div>
+        <h2 className="text-2xl font-semibold tracking-tight text-stone-900">
+          Saved Evaluations
+        </h2>
 
         <button
           type="button"

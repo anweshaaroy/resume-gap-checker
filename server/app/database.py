@@ -1,6 +1,7 @@
 from collections.abc import AsyncGenerator
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
+from sqlalchemy import text
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
     AsyncSession,
@@ -89,12 +90,34 @@ def get_session_factory() -> async_sessionmaker[AsyncSession]:
 
 
 async def init_db() -> None:
-    """Create tables if they do not exist yet (safe idempotent startup hook)."""
+    """Create tables and apply idempotent schema migrations on startup."""
     from app import models  # noqa: F401 — ensure ORM metadata is registered
 
     engine = get_engine()
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
+        await conn.execute(
+            text("ALTER TABLE resume_analyses ADD COLUMN IF NOT EXISTS client_id VARCHAR(64)")
+        )
+        await conn.execute(
+            text(
+                "CREATE INDEX IF NOT EXISTS idx_resume_analyses_client_created "
+                "ON resume_analyses (client_id, created_at DESC)"
+            )
+        )
+        await conn.execute(
+            text(
+                "ALTER TABLE resume_analyses "
+                "DROP CONSTRAINT IF EXISTS resume_analyses_input_hash_key"
+            )
+        )
+        await conn.execute(
+            text(
+                "CREATE UNIQUE INDEX IF NOT EXISTS uq_resume_analyses_client_hash "
+                "ON resume_analyses (client_id, input_hash) "
+                "WHERE client_id IS NOT NULL"
+            )
+        )
 
 
 async def dispose_db() -> None:
