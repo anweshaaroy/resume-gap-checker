@@ -1,4 +1,5 @@
-import { Cpu, Database, Sparkles, Zap } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { CheckCircle2, Cpu, Database, PenLine, Sparkles, XCircle, Zap } from 'lucide-react';
 
 const PROVIDER_META = {
   groq: {
@@ -69,16 +70,41 @@ function getBarColor(score) {
 export default function ScoreGauge({ report }) {
   const isGeneral = report.analysis_mode === 'general_audit';
   const score = Math.max(0, Math.min(100, Number(report.ats_score) || 0));
+  const [displayScore, setDisplayScore] = useState(0);
   const palette = getScorePalette(score, isGeneral);
   const breakdown = report.score_breakdown || {};
   const provider = PROVIDER_META[report.provider_used] || PROVIDER_META.demo;
   const ProviderIcon = provider.icon;
 
+  const matchedCount = (report.matched_skills || []).length;
+  const gapCount = (report.missing_keywords || []).length;
+  const rewriteCount = (report.bullet_rewrites || []).length;
+
+  useEffect(() => {
+    let frameId;
+    const duration = 550;
+    const start = performance.now();
+
+    function step(now) {
+      const elapsed = now - start;
+      const progress = Math.min(1, elapsed / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplayScore(Math.round(eased * score));
+      if (progress < 1) {
+        frameId = requestAnimationFrame(step);
+      }
+    }
+
+    setDisplayScore(0);
+    frameId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frameId);
+  }, [score, report.id]);
+
   const size = 148;
   const strokeWidth = 11;
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
-  const offset = circumference - (score / 100) * circumference;
+  const offset = circumference - (displayScore / 100) * circumference;
 
   return (
     <section className="rounded-xl border border-[#E7E1D8] bg-white p-5 shadow-[0_1px_3px_rgba(28,25,23,0.04)] md:p-6">
@@ -144,7 +170,7 @@ export default function ScoreGauge({ report }) {
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
               <span className={`text-4xl font-bold tabular-nums ${palette.text}`}>
-                {score}
+                {displayScore}
               </span>
               <span className="text-[11px] font-medium uppercase tracking-wider text-stone-500">
                 ATS Score
@@ -176,6 +202,22 @@ export default function ScoreGauge({ report }) {
             );
           })}
         </div>
+      </div>
+
+      {/* Quick-Stats Strip */}
+      <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[#EFEAE2] pt-4 text-xs">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D7E2C2] bg-[#F3F6EC] px-2.5 py-1 font-medium text-[#3F6212]">
+          <CheckCircle2 className="h-3.5 w-3.5" />
+          {matchedCount} {isGeneral ? 'Strengths' : 'Matched'}
+        </span>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F3C8D1] bg-[#FDF2F4] px-2.5 py-1 font-medium text-[#9F1239]">
+          <XCircle className="h-3.5 w-3.5" />
+          {gapCount} {isGeneral ? 'Additions' : 'Gaps'}
+        </span>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E7E1D8] bg-[#FAF8F4] px-2.5 py-1 font-medium text-stone-700">
+          <PenLine className="h-3.5 w-3.5 text-[#C2410C]" />
+          {rewriteCount} Bullet Rewrites
+        </span>
       </div>
     </section>
   );

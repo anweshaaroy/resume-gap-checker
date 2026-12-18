@@ -185,26 +185,34 @@ export default function Dashboard() {
         )}
 
         {view === 'analyze' && (
-          <ResumeUploader
-            onAnalyze={handleAnalyze}
-            isSubmitting={view === 'loading'}
-          />
+          <div className="animate-fade-up">
+            <ResumeUploader
+              onAnalyze={handleAnalyze}
+              isSubmitting={view === 'loading'}
+            />
+          </div>
         )}
 
-        {view === 'loading' && <AnalysisLoader />}
+        {view === 'loading' && (
+          <div className="animate-fade-up">
+            <AnalysisLoader />
+          </div>
+        )}
 
         {view === 'history' && (
-          <HistoryView
-            history={history}
-            activeId={activeId}
-            onSelect={handleSelectHistory}
-            onDelete={handleDeleteHistory}
-            onNewAnalysis={() => handleNavigate('analyze')}
-          />
+          <div className="animate-fade-up">
+            <HistoryView
+              history={history}
+              activeId={activeId}
+              onSelect={handleSelectHistory}
+              onDelete={handleDeleteHistory}
+              onNewAnalysis={() => handleNavigate('analyze')}
+            />
+          </div>
         )}
 
         {view === 'report' && report && (
-          <div className="mx-auto max-w-6xl space-y-6">
+          <div className="animate-fade-up mx-auto max-w-6xl space-y-6">
             <ScoreGauge report={report} />
 
             {/* Clean Report Section Tabs */}
