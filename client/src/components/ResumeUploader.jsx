@@ -374,7 +374,7 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
             }`}
           >
             <GraduationCap className="h-4 w-4 shrink-0 text-[#C2410C]" />
-            CV / Intern Audit
+            Resume Audit
           </button>
         </div>
 
