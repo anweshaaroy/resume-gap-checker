@@ -61,7 +61,8 @@ async def health_check() -> dict[str, str]:
 
 @router.post("/analyze", response_model=AnalysisResponse)
 async def analyze_resume(
-    file: UploadFile = File(...),
+    file: UploadFile | None = File(default=None),
+    resume_text_input: str = Form("", alias="resume_text"),
     job_description: str = Form(""),
     job_role: str = Form(""),
     mode: Literal["jd_match", "general_audit"] = Form("jd_match"),
@@ -71,14 +72,6 @@ async def analyze_resume(
 ) -> AnalysisResponse:
     settings = get_settings()
     client_id = _normalize_client_id(x_client_id)
-
-    # Validate filename & extension
-    file_name = (file.filename or "resume.pdf").strip()[:255]
-    if not file_name.lower().endswith(".pdf"):
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Only PDF files (.pdf) are supported.",
-        )
 
     # Validate JD / Focus note by mode
     jd_clean = (job_description or "").strip()
@@ -99,22 +92,43 @@ async def analyze_resume(
             detail=f"Input must not exceed {settings.max_jd_chars} characters.",
         )
 
-    # Read file in memory with size cap
-    pdf_bytes = await file.read(settings.max_upload_bytes + 1)
-    if len(pdf_bytes) > settings.max_upload_bytes:
-        raise HTTPException(
-            status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
-            detail="File size exceeds the 5 MB limit.",
-        )
+    # Extract resume text from uploaded PDF or pasted text
+    pasted_clean = (resume_text_input or "").strip()
+    if file is not None and (file.filename or "").strip():
+        file_name = (file.filename or "resume.pdf").strip()[:255]
+        if not file_name.lower().endswith(".pdf"):
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Only PDF files (.pdf) are supported.",
+            )
 
-    # Extract & clean text with PyMuPDF
-    try:
-        resume_text = extract_text_from_pdf(pdf_bytes, min_chars=settings.min_resume_chars)
-    except PDFParseError as exc:
+        pdf_bytes = await file.read(settings.max_upload_bytes + 1)
+        if len(pdf_bytes) > settings.max_upload_bytes:
+            raise HTTPException(
+                status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+                detail="File size exceeds the 5 MB limit.",
+            )
+
+        try:
+            resume_text = extract_text_from_pdf(pdf_bytes, min_chars=settings.min_resume_chars)
+        except PDFParseError as exc:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail=str(exc),
+            ) from exc
+    elif pasted_clean:
+        if len(pasted_clean) < settings.min_resume_chars:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail=f"Pasted resume text must be at least {settings.min_resume_chars} characters.",
+            )
+        file_name = "pasted_resume.txt"
+        resume_text = pasted_clean[:20000]
+    else:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail=str(exc),
-        ) from exc
+            detail="Please upload a PDF resume or paste your resume text.",
+        )
 
     # SHA-256 cache lookup (scoped per client_id + mode + track)
     input_hash = compute_input_hash(
