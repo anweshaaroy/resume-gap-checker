@@ -14,11 +14,13 @@ import {
   INTERN_TRACK_PRESETS,
   SAMPLE_JOB_DESCRIPTION,
   SAMPLE_JOB_ROLE,
+  SAMPLE_RESUME_TEXT,
   createSamplePdfFile,
 } from '../data/sampleData.js';
 
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
 const MIN_JD_LENGTH = 30;
+const MIN_RESUME_CHARS = 50;
 
 function formatFileSize(bytes) {
   if (bytes < 1024) return `${bytes} B`;
@@ -29,7 +31,9 @@ function formatFileSize(bytes) {
 export default function ResumeUploader({ onAnalyze, isSubmitting }) {
   const inputRef = useRef(null);
   const [mode, setMode] = useState('jd_match'); // 'jd_match' | 'general_audit'
+  const [inputMethod, setInputMethod] = useState('pdf'); // 'pdf' | 'text'
   const [file, setFile] = useState(null);
+  const [resumeText, setResumeText] = useState('');
   const [jobRole, setJobRole] = useState('');
   const [jobDescription, setJobDescription] = useState('');
   const [selectedTrack, setSelectedTrack] = useState(INTERN_TRACK_PRESETS[0]);
@@ -37,7 +41,10 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
   const [dragActive, setDragActive] = useState(false);
   const [validationError, setValidationError] = useState('');
 
-  const step1Done = Boolean(file);
+  const step1Done =
+    inputMethod === 'pdf'
+      ? Boolean(file)
+      : resumeText.trim().length >= MIN_RESUME_CHARS;
   const jdLen = jobDescription.trim().length;
   const step2Done = step1Done && (mode === 'general_audit' || jdLen >= MIN_JD_LENGTH);
 
@@ -91,7 +98,11 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
   }
 
   function handleLoadSample() {
-    setFile(createSamplePdfFile());
+    if (inputMethod === 'pdf') {
+      setFile(createSamplePdfFile());
+    } else {
+      setResumeText(SAMPLE_RESUME_TEXT);
+    }
     if (mode === 'jd_match') {
       setJobRole(SAMPLE_JOB_ROLE);
       setJobDescription(SAMPLE_JOB_DESCRIPTION);
@@ -102,10 +113,13 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
     setValidationError('');
   }
 
-  function handleSubmit(e) {
-    e.preventDefault();
-    if (!file) {
-      setValidationError('Please upload a PDF resume or click "Load Sample".');
+  function runSubmit() {
+    if (inputMethod === 'pdf' && !file) {
+      setValidationError('Please upload a PDF resume or switch to "Paste text".');
+      return;
+    }
+    if (inputMethod === 'text' && resumeText.trim().length < MIN_RESUME_CHARS) {
+      setValidationError(`Please paste at least ${MIN_RESUME_CHARS} characters of your resume text.`);
       return;
     }
     if (mode === 'jd_match' && jobDescription.trim().length < MIN_JD_LENGTH) {
@@ -116,7 +130,8 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
     }
     setValidationError('');
     onAnalyze({
-      file,
+      file: inputMethod === 'pdf' ? file : null,
+      resumeText: inputMethod === 'text' ? resumeText : '',
       mode,
       jobRole: mode === 'jd_match' ? jobRole : selectedTrack,
       jobDescription: mode === 'jd_match' ? jobDescription : focusNote,
@@ -124,12 +139,24 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
     });
   }
 
+  function handleSubmit(e) {
+    e.preventDefault();
+    runSubmit();
+  }
+
+  function handleKeyDownShortcut(e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      runSubmit();
+    }
+  }
+
   return (
     <form
       onSubmit={handleSubmit}
       className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10"
     >
-      {/* Left Column — Editorial Intro + Steps + PDF Dropzone */}
+      {/* Left Column — Editorial Intro + Steps + PDF/Text Card */}
       <div className="space-y-6 lg:col-span-5">
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F6C8B6] bg-[#FFF1EB] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#C2410C]">
@@ -143,7 +170,7 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
         {/* 3-Step Indicator */}
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <span
-            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-medium ${
+            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-medium transition ${
               step1Done
                 ? 'border-[#D7E2C2] bg-[#F3F6EC] text-[#3F6212]'
                 : 'border-[#E7E1D8] bg-white text-stone-700'
@@ -158,7 +185,7 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
           </span>
           <span className="text-stone-400">→</span>
           <span
-            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-medium ${
+            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-medium transition ${
               step2Done
                 ? 'border-[#D7E2C2] bg-[#F3F6EC] text-[#3F6212]'
                 : 'border-[#E7E1D8] bg-white text-stone-700'
@@ -178,12 +205,40 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
           </span>
         </div>
 
-        {/* PDF Dropzone Card */}
-        <div className="rounded-2xl border border-[#E7E1D8] bg-white p-4 shadow-[0_2px_8px_rgba(28,25,23,0.04)]">
-          <div className="mb-2.5 flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-stone-500">
-              Resume PDF
-            </span>
+        {/* Resume Input Card (PDF or Paste Text) */}
+        <div className="rounded-2xl border border-[#E7E1D8] bg-white p-4 shadow-[0_2px_10px_rgba(28,25,23,0.04)]">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="inline-flex rounded-lg border border-[#E7E1D8] bg-[#F6F3EE] p-0.5 text-[11px] font-semibold">
+              <button
+                type="button"
+                onClick={() => {
+                  setInputMethod('pdf');
+                  setValidationError('');
+                }}
+                className={`rounded-md px-2.5 py-1 transition ${
+                  inputMethod === 'pdf'
+                    ? 'bg-white text-stone-900 shadow-sm'
+                    : 'text-stone-500 hover:text-stone-800'
+                }`}
+              >
+                PDF File
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setInputMethod('text');
+                  setValidationError('');
+                }}
+                className={`rounded-md px-2.5 py-1 transition ${
+                  inputMethod === 'text'
+                    ? 'bg-white text-stone-900 shadow-sm'
+                    : 'text-stone-500 hover:text-stone-800'
+                }`}
+              >
+                Paste Text
+              </button>
+            </div>
+
             <div className="flex items-center gap-3">
               <button
                 type="button"
@@ -193,11 +248,29 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
                 <FlaskConical className="h-3 w-3" />
                 Try sample
               </button>
-              <span className="text-[11px] text-stone-400">Max 5 MB</span>
+              {inputMethod === 'pdf' && (
+                <span className="text-[11px] text-stone-400">Max 5 MB</span>
+              )}
             </div>
           </div>
 
-          {file ? (
+          {inputMethod === 'text' ? (
+            <div>
+              <textarea
+                rows={7}
+                maxLength={20000}
+                value={resumeText}
+                onChange={(e) => setResumeText(e.target.value)}
+                onKeyDown={handleKeyDownShortcut}
+                placeholder="Paste your resume text here to test quickly without exporting a PDF..."
+                className="w-full resize-y rounded-xl border border-[#D8D0C4] bg-[#FAF8F4] px-3.5 py-3 text-xs leading-relaxed text-stone-900 placeholder-stone-400 outline-none transition focus:border-[#C2410C] focus:bg-white focus:ring-2 focus:ring-[#C2410C]/15"
+              />
+              <div className="mt-1.5 flex items-center justify-between text-[11px] text-stone-400">
+                <span>Min {MIN_RESUME_CHARS} chars</span>
+                <span className="tabular-nums">{resumeText.trim().length} chars</span>
+              </div>
+            </div>
+          ) : file ? (
             <div className="flex items-center justify-between rounded-xl border border-[#D7E2C2] bg-[#F3F6EC] px-4 py-4">
               <div className="flex min-w-0 items-center gap-3">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#3F6212] ring-1 ring-[#D7E2C2]">
@@ -324,6 +397,7 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
                   maxLength={150}
                   value={jobRole}
                   onChange={(e) => setJobRole(e.target.value)}
+                  onKeyDown={handleKeyDownShortcut}
                   placeholder="e.g., Backend Engineer, Full-Stack Developer"
                   className="w-full rounded-xl border border-[#D8D0C4] bg-[#FFFEFC] px-4 py-3 text-sm text-stone-900 placeholder-stone-400 outline-none transition focus:border-[#C2410C] focus:ring-2 focus:ring-[#C2410C]/15"
                 />
@@ -347,6 +421,7 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
                   maxLength={20000}
                   value={jobDescription}
                   onChange={(e) => setJobDescription(e.target.value)}
+                  onKeyDown={handleKeyDownShortcut}
                   placeholder="Paste the full job description including responsibilities, qualifications, and required skills..."
                   className="w-full resize-y rounded-xl border border-[#D8D0C4] bg-[#FFFEFC] px-4 py-3.5 text-sm leading-relaxed text-stone-900 placeholder-stone-400 outline-none transition focus:border-[#C2410C] focus:ring-2 focus:ring-[#C2410C]/15"
                 />
@@ -382,7 +457,7 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
                         key={preset}
                         type="button"
                         onClick={() => setSelectedTrack(preset)}
-                        className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
+                        className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition active:scale-95 ${
                           active
                             ? 'border-[#C2410C] bg-[#FFF1EB] text-[#C2410C]'
                             : 'border-[#E7E1D8] bg-[#FAF8F4] text-stone-700 hover:border-[#D6CEC2] hover:bg-white'
@@ -411,6 +486,7 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
                   maxLength={2000}
                   value={focusNote}
                   onChange={(e) => setFocusNote(e.target.value)}
+                  onKeyDown={handleKeyDownShortcut}
                   placeholder="e.g., Applying for AI/ML or systems summer research internship (no formal JD)..."
                   className="w-full resize-y rounded-xl border border-[#D8D0C4] bg-[#FFFEFC] px-4 py-3 text-sm leading-relaxed text-stone-900 placeholder-stone-400 outline-none transition focus:border-[#C2410C] focus:ring-2 focus:ring-[#C2410C]/15"
                 />
@@ -425,11 +501,14 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
             </div>
           )}
 
-          <div className="flex justify-end border-t border-[#EFEAE2] pt-4">
+          <div className="flex items-center justify-between border-t border-[#EFEAE2] pt-4">
+            <span className="hidden text-[11px] text-stone-400 sm:inline">
+              Tip: Press <kbd className="rounded border border-[#E7E1D8] bg-[#FAF8F4] px-1.5 py-0.5 font-sans text-[10px] text-stone-600">Ctrl</kbd> + <kbd className="rounded border border-[#E7E1D8] bg-[#FAF8F4] px-1.5 py-0.5 font-sans text-[10px] text-stone-600">Enter</kbd> to run
+            </span>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1C1917] px-6 py-3 text-sm font-semibold text-white shadow-[0_2px_6px_rgba(28,25,23,0.16)] transition hover:bg-[#C2410C] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1C1917] px-6 py-3 text-sm font-semibold text-white shadow-[0_2px_6px_rgba(28,25,23,0.16)] transition hover:bg-[#C2410C] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
             >
               {isSubmitting
                 ? 'Analyzing...'

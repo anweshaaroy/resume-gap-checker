@@ -1,4 +1,11 @@
-import { AlertTriangle, CheckCircle2, ClipboardList, Lightbulb, XCircle } from 'lucide-react';
+import {
+  AlertTriangle,
+  ArrowUpRight,
+  CheckCircle2,
+  ClipboardList,
+  Lightbulb,
+  XCircle,
+} from 'lucide-react';
 
 const STATUS_STYLE = {
   good: {
@@ -25,24 +32,30 @@ function buildQuickWins(sections = [], missingKeywords = [], analysisMode = 'jd_
   const isGeneral = analysisMode === 'general_audit';
 
   if (missingSections.length > 0) {
-    wins.push(
-      `Add a concise ${missingSections.map((s) => s.section).join(' & ')} section tailored to the target role.`
-    );
+    wins.push({
+      text: `Add a concise ${missingSections.map((s) => s.section).join(' & ')} section tailored to the target role.`,
+      target: 'audit',
+    });
   }
   if (missingKeywords.length > 0) {
-    wins.push(
-      isGeneral
+    wins.push({
+      text: isGeneral
         ? `Address top recommended additions: ${missingKeywords.slice(0, 3).join(', ')}.`
-        : `Weave in top missing keywords you genuinely know: ${missingKeywords.slice(0, 3).join(', ')}.`
-    );
+        : `Weave in top missing keywords you genuinely know: ${missingKeywords.slice(0, 3).join(', ')}.`,
+      target: 'skills',
+    });
   }
   if (weakSections.length > 0) {
-    wins.push(
-      `Quantify impact in ${weakSections.slice(0, 2).map((s) => s.section).join(' and ')} with real outcomes.`
-    );
+    wins.push({
+      text: `Quantify impact in ${weakSections.slice(0, 2).map((s) => s.section).join(' and ')} with real outcomes.`,
+      target: 'rewrites',
+    });
   }
   if (wins.length === 0) {
-    wins.push('Strong alignment overall — review bullet phrasing for role-specific clarity before applying.');
+    wins.push({
+      text: 'Strong alignment overall — review bullet phrasing for role-specific clarity before applying.',
+      target: 'rewrites',
+    });
   }
   return wins.slice(0, 3);
 }
@@ -51,12 +64,21 @@ export default function SectionAudit({
   sections = [],
   missingKeywords = [],
   analysisMode = 'jd_match',
+  highlighted = false,
+  onJumpToTarget,
 }) {
   const isOdd = sections.length % 2 === 1;
   const quickWins = buildQuickWins(sections, missingKeywords, analysisMode);
 
   return (
-    <section className="rounded-xl border border-[#E7E1D8] bg-white p-5 shadow-[0_1px_3px_rgba(28,25,23,0.04)] md:p-6">
+    <section
+      id="section-audit-card"
+      className={`rounded-xl border bg-white p-5 shadow-[0_1px_3px_rgba(28,25,23,0.04)] transition duration-300 md:p-6 ${
+        highlighted
+          ? 'border-[#C2410C] ring-2 ring-[#C2410C]/30'
+          : 'border-[#E7E1D8]'
+      }`}
+    >
       <div className="mb-4 flex items-center gap-2">
         <ClipboardList className="h-4 w-4 text-[#C2410C]" />
         <h3 className="text-sm font-semibold text-stone-900">Section-by-Section Audit</h3>
@@ -72,7 +94,7 @@ export default function SectionAudit({
             return (
               <div
                 key={`${item.section}-${idx}`}
-                className="rounded-lg border border-[#EFEAE2] bg-[#FAF8F4] p-4"
+                className="rounded-lg border border-[#EFEAE2] bg-[#FAF8F4] p-4 transition hover:-translate-y-0.5 hover:border-[#DED5C8] hover:shadow-[0_4px_12px_rgba(28,25,23,0.05)]"
               >
                 <div className="mb-2 flex items-center justify-between gap-2">
                   <h4 className="text-sm font-semibold text-stone-900">{item.section}</h4>
@@ -116,11 +138,20 @@ export default function SectionAudit({
               </p>
               <ul className="mt-2.5 space-y-1.5 border-t border-[#F6C8B6]/70 pt-2.5">
                 {quickWins.map((win, i) => (
-                  <li key={i} className="flex items-start gap-2 text-xs font-medium text-stone-800">
-                    <span className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#FFF1EB] text-[10px] font-bold text-[#C2410C]">
-                      {i + 1}
-                    </span>
-                    <span>{win}</span>
+                  <li key={i}>
+                    <button
+                      type="button"
+                      onClick={() => onJumpToTarget?.(win.target)}
+                      className="group flex w-full items-start justify-between gap-2 rounded-md px-1.5 py-1 text-left text-xs font-medium text-stone-800 transition hover:bg-white/80"
+                    >
+                      <span className="flex items-start gap-2">
+                        <span className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#FFF1EB] text-[10px] font-bold text-[#C2410C]">
+                          {i + 1}
+                        </span>
+                        <span>{win.text}</span>
+                      </span>
+                      <ArrowUpRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C2410C] opacity-0 transition group-hover:opacity-100" />
+                    </button>
                   </li>
                 ))}
               </ul>

@@ -6,6 +6,10 @@
   body {
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     background-color: #f6f3ee;
+    background-image:
+      radial-gradient(ellipse 75% 45% at 50% 0%, rgba(194, 65, 12, 0.045), transparent 70%),
+      radial-gradient(#dfd7cb 0.75px, transparent 0.75px);
+    background-size: 100% 100%, 24px 24px;
     color: #1c1917;
   }
 }

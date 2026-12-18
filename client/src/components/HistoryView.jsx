@@ -252,10 +252,10 @@ export default function HistoryView({
                     onSelect(item.id);
                   }
                 }}
-                className={`group flex cursor-pointer flex-col justify-between rounded-2xl border bg-white p-5 transition ${
+                className={`group flex cursor-pointer flex-col justify-between rounded-2xl border bg-white p-5 transition duration-200 hover:-translate-y-0.5 ${
                   isActive
-                    ? 'border-[#E6B8A2] bg-[#FFF8F5] shadow-[0_2px_8px_rgba(194,65,12,0.08)]'
-                    : 'border-[#E7E1D8] shadow-[0_1px_3px_rgba(28,25,23,0.04)] hover:border-[#D6CEC2] hover:shadow-[0_4px_12px_rgba(28,25,23,0.06)]'
+                    ? 'border-[#E6B8A2] bg-[#FFF8F5] shadow-[0_4px_14px_rgba(194,65,12,0.09)]'
+                    : 'border-[#E7E1D8] shadow-[0_1px_3px_rgba(28,25,23,0.04)] hover:border-[#D6CEC2] hover:shadow-[0_6px_16px_rgba(28,25,23,0.07)]'
                 }`}
               >
                 <div>

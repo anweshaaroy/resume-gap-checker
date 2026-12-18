@@ -1,7 +1,26 @@
 import { useState } from 'react';
 import { Check, Copy, PenLine } from 'lucide-react';
 
-export default function BulletRewriter({ rewrites = [] }) {
+const METRIC_RE = /(\b\d+(?:\.\d+)?%|\b\d+\+|\b\d+x\b|\$\d+(?:[.,]\d+)?[KMBkmb]?)/g;
+
+function renderHighlightedBullet(text) {
+  if (!text) return null;
+  const parts = String(text).split(METRIC_RE);
+  return parts.map((part, idx) =>
+    idx % 2 === 1 ? (
+      <mark
+        key={idx}
+        className="rounded bg-[#FFF1EB] px-1 py-0.5 font-semibold text-[#9A3412]"
+      >
+        {part}
+      </mark>
+    ) : (
+      <span key={idx}>{part}</span>
+    )
+  );
+}
+
+export default function BulletRewriter({ rewrites = [], highlighted = false }) {
   const [copiedIndex, setCopiedIndex] = useState(null);
 
   async function handleCopy(text, index) {
@@ -15,7 +34,14 @@ export default function BulletRewriter({ rewrites = [] }) {
   }
 
   return (
-    <section className="rounded-xl border border-[#E7E1D8] bg-white p-5 shadow-[0_1px_3px_rgba(28,25,23,0.04)] md:p-6">
+    <section
+      id="bullet-rewriter-section"
+      className={`rounded-xl border bg-white p-5 shadow-[0_1px_3px_rgba(28,25,23,0.04)] transition duration-300 md:p-6 ${
+        highlighted
+          ? 'border-[#C2410C] ring-2 ring-[#C2410C]/30'
+          : 'border-[#E7E1D8]'
+      }`}
+    >
       <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
@@ -100,7 +126,7 @@ export default function BulletRewriter({ rewrites = [] }) {
                       </button>
                     </div>
                     <p className="text-sm font-medium leading-relaxed text-stone-900">
-                      {item.after}
+                      {renderHighlightedBullet(item.after)}
                     </p>
                   </div>
                 </div>

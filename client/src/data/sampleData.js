@@ -1,5 +1,15 @@
 export const SAMPLE_JOB_ROLE = 'Backend Engineer';
 
+export const SAMPLE_RESUME_TEXT = `Summary: Backend Software Engineer with 2+ years of experience building scalable REST APIs in Python and FastAPI.
+Experience:
+Software Engineer, Acme Systems (2024 - 2026)
+- Developed asynchronous REST APIs using FastAPI and PostgreSQL.
+- Optimized SQL queries and containerized services with Docker.
+Projects:
+TaskFlow API - Built a task management service with FastAPI, SQLAlchemy, and Git.
+Skills: Python, FastAPI, PostgreSQL, Docker, REST APIs, Git.
+Education: B.Tech in Computer Science, 2024.`;
+
 export const INTERN_TRACK_PRESETS = [
   'Summer Research Intern',
   'SWE / Tech Intern',

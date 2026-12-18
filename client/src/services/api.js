@@ -153,14 +153,19 @@ export async function deleteHistory(id) {
 }
 
 export async function analyzeResume({
-  file,
+  file = null,
+  resumeText = '',
   jobRole = '',
   jobDescription = '',
   mode = 'jd_match',
   track = '',
 }) {
   const formData = new FormData();
-  formData.append('file', file);
+  if (file) {
+    formData.append('file', file);
+  } else if (resumeText?.trim()) {
+    formData.append('resume_text', resumeText.trim());
+  }
   formData.append('mode', mode);
   formData.append('track', track || '');
   formData.append('job_role', jobRole?.trim() || '');
@@ -186,7 +191,7 @@ export async function analyzeResume({
     // Graceful offline Demo Mode fallback when FastAPI server isn't running yet
     await delay(900);
     const demoReport = buildDemoReport({
-      fileName: file?.name,
+      fileName: file?.name || 'pasted_resume.txt',
       jobRole,
       jobDescription,
       mode,

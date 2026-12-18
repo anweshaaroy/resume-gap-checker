@@ -38,6 +38,8 @@ export default function Dashboard() {
   const [report, setReport] = useState(null);
   const [apiMode, setApiMode] = useState('demo'); // 'live' | 'demo'
   const [error, setError] = useState(null);
+  const [checkedKeywords, setCheckedKeywords] = useState(() => new Set());
+  const [highlightTarget, setHighlightTarget] = useState(null);
 
   useEffect(() => {
     let mounted = true;
@@ -66,6 +68,7 @@ export default function Dashboard() {
       setApiMode(res.mode);
       setReport(res.report);
       setActiveId(res.report.id);
+      setCheckedKeywords(new Set());
       setReportTab('overview');
       setHistory((prev) => {
         const filtered = prev.filter((item) => String(item.id) !== String(res.report.id));
@@ -94,6 +97,7 @@ export default function Dashboard() {
       setApiMode(res.mode);
       setReport(res.report);
       setActiveId(res.report.id);
+      setCheckedKeywords(new Set());
       setReportTab('overview');
       setView('report');
     } catch (err) {
@@ -143,6 +147,37 @@ export default function Dashboard() {
     a.click();
     URL.revokeObjectURL(url);
   }
+
+  function handleToggleKeyword(keyword) {
+    setCheckedKeywords((prev) => {
+      const next = new Set(prev);
+      if (next.has(keyword)) {
+        next.delete(keyword);
+      } else {
+        next.add(keyword);
+      }
+      return next;
+    });
+  }
+
+  function handleJumpToTarget(target) {
+    setReportTab('overview');
+    setHighlightTarget(target);
+    const idMap = {
+      skills: 'skill-gap-section',
+      audit: 'section-audit-card',
+      rewrites: 'bullet-rewriter-section',
+    };
+    setTimeout(() => {
+      const el = document.getElementById(idMap[target]);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }, 60);
+    setTimeout(() => setHighlightTarget(null), 1500);
+  }
+
+  const simulatedBoost = Math.min(18, checkedKeywords.size * 2);
 
   function handlePrintReport() {
     if (!report) return;
@@ -213,7 +248,11 @@ export default function Dashboard() {
 
         {view === 'report' && report && (
           <div className="animate-fade-up mx-auto max-w-6xl space-y-6">
-            <ScoreGauge report={report} />
+            <ScoreGauge
+              report={report}
+              simulatedBoost={simulatedBoost}
+              onResetSimulation={() => setCheckedKeywords(new Set())}
+            />
 
             {/* Clean Report Section Tabs */}
             <div className="no-print flex flex-wrap items-center gap-2 border-b border-[#E7E1D8] pb-3">
@@ -242,6 +281,9 @@ export default function Dashboard() {
                 matchedSkills={report.matched_skills}
                 missingKeywords={report.missing_keywords}
                 analysisMode={report.analysis_mode}
+                checkedKeywords={checkedKeywords}
+                onToggleKeyword={handleToggleKeyword}
+                highlighted={highlightTarget === 'skills'}
               />
             )}
 
@@ -250,11 +292,16 @@ export default function Dashboard() {
                 sections={report.section_audit}
                 missingKeywords={report.missing_keywords}
                 analysisMode={report.analysis_mode}
+                highlighted={highlightTarget === 'audit'}
+                onJumpToTarget={handleJumpToTarget}
               />
             )}
 
             {(reportTab === 'overview' || reportTab === 'rewrites') && (
-              <BulletRewriter rewrites={report.bullet_rewrites} />
+              <BulletRewriter
+                rewrites={report.bullet_rewrites}
+                highlighted={highlightTarget === 'rewrites'}
+              />
             )}
           </div>
         )}
