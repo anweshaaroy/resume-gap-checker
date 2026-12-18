@@ -106,13 +106,13 @@ export default function SectionAudit({
                   </span>
                 </div>
 
-                <p className="text-xs leading-relaxed text-stone-600">{item.feedback}</p>
+                <p className="text-[13px] leading-relaxed text-stone-600 sm:text-xs">{item.feedback}</p>
 
                 {Array.isArray(item.suggestions) && item.suggestions.length > 0 && (
-                  <ul className="mt-2.5 space-y-1 border-t border-[#E7E1D8] pt-2.5">
+                  <ul className="mt-2.5 space-y-1.5 border-t border-[#E7E1D8] pt-2.5">
                     {item.suggestions.map((tip, i) => (
-                      <li key={i} className="flex items-start gap-2 text-xs text-stone-700">
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C2410C]" />
+                      <li key={i} className="flex items-start gap-2 text-[13px] text-stone-700 sm:text-xs">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C2410C]" />
                         <span>{tip}</span>
                       </li>
                     ))}
@@ -133,7 +133,7 @@ export default function SectionAudit({
                   Top Priority
                 </span>
               </div>
-              <p className="text-xs leading-relaxed text-stone-600">
+              <p className="text-[13px] leading-relaxed text-stone-600 sm:text-xs">
                 Focus on these highest-impact edits first to lift your ATS match score:
               </p>
               <ul className="mt-2.5 space-y-1.5 border-t border-[#F6C8B6]/70 pt-2.5">
@@ -142,7 +142,7 @@ export default function SectionAudit({
                     <button
                       type="button"
                       onClick={() => onJumpToTarget?.(win.target)}
-                      className="group flex w-full items-start justify-between gap-2 rounded-md px-1.5 py-1 text-left text-xs font-medium text-stone-800 transition hover:bg-white/80"
+                      className="group flex w-full items-start justify-between gap-2 rounded-md px-1.5 py-1 text-left text-[13px] font-medium text-stone-800 transition hover:bg-white/80 sm:text-xs"
                     >
                       <span className="flex items-start gap-2">
                         <span className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#FFF1EB] text-[10px] font-bold text-[#C2410C]">

@@ -162,13 +162,13 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F6C8B6] bg-[#FFF1EB] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#C2410C]">
             ATS Evaluation
           </span>
-          <h2 className="mt-3 text-3xl font-semibold leading-tight tracking-tight text-stone-900 md:text-[2.15rem]">
+          <h2 className="mt-3 text-[1.85rem] font-semibold leading-tight tracking-tight text-stone-900 sm:text-3xl md:text-[2.15rem]">
             Benchmark your resume against any role.
           </h2>
         </div>
 
         {/* 3-Step Indicator */}
-        <div className="flex flex-wrap items-center gap-1.5 text-[11px] sm:gap-2 sm:text-xs">
+        <div className="flex flex-wrap items-center gap-1.5 text-xs sm:gap-2">
           <span
             className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-medium transition ${
               step1Done
@@ -263,7 +263,7 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
                 onChange={(e) => setResumeText(e.target.value)}
                 onKeyDown={handleKeyDownShortcut}
                 placeholder="Paste your resume text here to test quickly without exporting a PDF..."
-                className="w-full resize-y rounded-xl border border-[#D8D0C4] bg-[#FAF8F4] px-3.5 py-3 text-xs leading-relaxed text-stone-900 placeholder-stone-400 outline-none transition focus:border-[#C2410C] focus:bg-white focus:ring-2 focus:ring-[#C2410C]/15"
+                className="w-full resize-y rounded-xl border border-[#D8D0C4] bg-[#FAF8F4] px-3.5 py-3 text-sm leading-relaxed text-stone-900 placeholder-stone-400 outline-none transition focus:border-[#C2410C] focus:bg-white focus:ring-2 focus:ring-[#C2410C]/15 sm:text-xs"
               />
               <div className="mt-1.5 flex items-center justify-between text-[11px] text-stone-400">
                 <span>Min {MIN_RESUME_CHARS} chars</span>
@@ -351,7 +351,7 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
               setMode('jd_match');
               setValidationError('');
             }}
-            className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-2 text-[11px] font-semibold transition sm:gap-2 sm:px-3 sm:text-xs ${
+            className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-2.5 text-xs font-semibold transition sm:gap-2 sm:px-3 sm:py-2 ${
               mode === 'jd_match'
                 ? 'bg-white text-stone-900 shadow-[0_1px_2px_rgba(28,25,23,0.08)]'
                 : 'text-stone-600 hover:text-stone-900'
@@ -367,7 +367,7 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
               setMode('general_audit');
               setValidationError('');
             }}
-            className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-2 text-[11px] font-semibold transition sm:gap-2 sm:px-3 sm:text-xs ${
+            className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-2.5 text-xs font-semibold transition sm:gap-2 sm:px-3 sm:py-2 ${
               mode === 'general_audit'
                 ? 'bg-white text-[#C2410C] shadow-[0_1px_2px_rgba(28,25,23,0.08)]'
                 : 'text-stone-600 hover:text-stone-900'

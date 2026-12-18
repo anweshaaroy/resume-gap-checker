@@ -227,7 +227,7 @@ export default function ScoreGauge({
             const val = Math.max(0, Math.min(100, Number(breakdown[key]) || 0));
             return (
               <div key={key}>
-                <div className="mb-1.5 flex items-center justify-between text-xs">
+                <div className="mb-1.5 flex items-center justify-between text-[13px] sm:text-xs">
                   <span className="font-medium text-stone-700">{displayLabel}</span>
                   <span className="font-semibold tabular-nums text-stone-900">{val}%</span>
                 </div>
@@ -244,7 +244,7 @@ export default function ScoreGauge({
       </div>
 
       {/* Quick-Stats Strip */}
-      <div className="mt-5 flex flex-wrap items-center justify-center gap-1.5 border-t border-[#EFEAE2] pt-4 text-[11px] sm:gap-2 sm:text-xs md:justify-start">
+      <div className="mt-5 flex flex-wrap items-center justify-center gap-1.5 border-t border-[#EFEAE2] pt-4 text-xs sm:gap-2 md:justify-start">
         <span className="inline-flex items-center gap-1 rounded-full border border-[#D7E2C2] bg-[#F3F6EC] px-2 py-1 font-medium text-[#3F6212] sm:gap-1.5 sm:px-2.5">
           <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
           {matchedCount} {isGeneral ? 'Strengths' : 'Matched'}

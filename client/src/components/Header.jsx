@@ -102,14 +102,14 @@ export default function Header({
             onClick={() => onNavigate('analyze')}
             className="flex min-w-0 items-center gap-2.5 text-left transition hover:opacity-85"
           >
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#FFF1EB] text-[#C2410C] ring-1 ring-[#F6C8B6] md:h-9 md:w-9">
-              <FileSearch className="h-4 w-4" />
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FFF1EB] text-[#C2410C] ring-1 ring-[#F6C8B6] md:h-10 md:w-10">
+              <FileSearch className="h-4.5 w-4.5 md:h-5 md:w-5" />
             </div>
             <div className="min-w-0">
-              <h1 className="truncate text-sm font-semibold tracking-tight text-stone-900">
+              <h1 className="truncate text-base font-bold tracking-tight text-stone-900 sm:text-lg">
                 Resume Gap Checker
               </h1>
-              <p className="hidden text-[11px] text-stone-500 sm:block">AI ATS Matcher</p>
+              <p className="hidden text-[11px] font-medium text-stone-500 sm:block">AI ATS Matcher</p>
             </div>
           </button>
 

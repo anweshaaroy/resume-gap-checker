@@ -132,7 +132,7 @@ export default function BulletRewriter({ rewrites = [], highlighted = false }) {
                 </div>
 
                 {item.reason && (
-                  <div className="border-t border-[#E7E1D8] bg-[#F6F3EE] px-4 py-2.5 text-xs text-stone-600">
+                  <div className="border-t border-[#E7E1D8] bg-[#F6F3EE] px-4 py-2.5 text-[13px] text-stone-600 sm:text-xs">
                     <span className="font-semibold text-stone-800">Why it&apos;s stronger:</span>{' '}
                     {item.reason}
                   </div>

@@ -307,7 +307,7 @@ export default function HistoryView({
                     </div>
                   ) : (
                     <>
-                      <div className="flex items-center gap-2 text-[11px] text-stone-500">
+                      <div className="flex items-center gap-2 text-xs text-stone-500 sm:text-[11px]">
                         <span>{formatDate(item.created_at)}</span>
                         <span className="text-stone-300">·</span>
                         <span className="capitalize">{item.provider_used}</span>
