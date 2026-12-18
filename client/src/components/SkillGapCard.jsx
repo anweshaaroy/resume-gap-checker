@@ -110,60 +110,55 @@ export default function SkillGapCard({
             Great coverage — no critical JD keywords are missing.
           </p>
         ) : (
-          <>
-            <div className="flex flex-wrap gap-2">
-              {missingKeywords.map((keyword) => {
-                const isChecked = checkedKeywords.has(keyword);
-                const isCopied = copiedKey === keyword;
-                return (
-                  <div
-                    key={keyword}
-                    className={`inline-flex max-w-full items-center rounded-md border text-xs font-medium transition active:scale-95 sm:text-[13px] ${
-                      isChecked
-                        ? 'border-[#D7E2C2] bg-[#F3F6EC] text-[#3F6212]'
-                        : 'border-[#F3C8D1] bg-[#FDF2F4] text-[#9F1239]'
-                    }`}
+          <div className="flex flex-wrap gap-2">
+            {missingKeywords.map((keyword) => {
+              const isChecked = checkedKeywords.has(keyword);
+              const isCopied = copiedKey === keyword;
+              return (
+                <div
+                  key={keyword}
+                  className={`inline-flex max-w-full items-center rounded-md border text-xs font-medium transition active:scale-95 sm:text-[13px] ${
+                    isChecked
+                      ? 'border-[#D7E2C2] bg-[#F3F6EC] text-[#3F6212]'
+                      : 'border-[#F3C8D1] bg-[#FDF2F4] text-[#9F1239]'
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => onToggleKeyword?.(keyword)}
+                    title="Mark as planned / added to simulate ATS score"
+                    className="inline-flex min-w-0 items-center gap-1.5 py-1 pl-2.5 pr-1.5 text-left"
                   >
-                    <button
-                      type="button"
-                      onClick={() => onToggleKeyword?.(keyword)}
-                      title="Mark as planned / added to simulate ATS score"
-                      className="inline-flex min-w-0 items-center gap-1.5 py-1 pl-2.5 pr-1.5 text-left"
+                    <span
+                      className={`inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border text-[9px] ${
+                        isChecked
+                          ? 'border-[#4D7C0F] bg-[#4D7C0F] text-white'
+                          : 'border-[#F3C8D1] bg-white'
+                      }`}
                     >
-                      <span
-                        className={`inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border text-[9px] ${
-                          isChecked
-                            ? 'border-[#4D7C0F] bg-[#4D7C0F] text-white'
-                            : 'border-[#F3C8D1] bg-white'
-                        }`}
-                      >
-                        {isChecked && <Check className="h-2.5 w-2.5" />}
-                      </span>
-                      <span className={`break-words ${isChecked ? 'line-through opacity-80' : ''}`}>
-                        {keyword}
-                      </span>
-                    </button>
+                      {isChecked && <Check className="h-2.5 w-2.5" />}
+                    </span>
+                    <span className={`break-words ${isChecked ? 'line-through opacity-80' : ''}`}>
+                      {keyword}
+                    </span>
+                  </button>
 
-                    <button
-                      type="button"
-                      onClick={() => handleCopy(keyword, keyword)}
-                      title="Copy keyword"
-                      className="no-print border-l border-current/15 py-1 pl-1.5 pr-2 opacity-65 transition hover:opacity-100"
-                    >
-                      {isCopied ? (
-                        <Check className="h-3 w-3 text-[#4D7C0F]" />
-                      ) : (
-                        <Copy className="h-3 w-3" />
-                      )}
-                    </button>
-                  </div>
-                );
-              })}
-            </div>
-            <p className="no-print mt-3 text-[11px] text-stone-400">
-              Click a pill to simulate your ATS score boost as you update your resume.
-            </p>
-          </>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(keyword, keyword)}
+                    title="Copy keyword"
+                    className="no-print border-l border-current/15 py-1 pl-1.5 pr-2 opacity-65 transition hover:opacity-100"
+                  >
+                    {isCopied ? (
+                      <Check className="h-3 w-3 text-[#4D7C0F]" />
+                    ) : (
+                      <Copy className="h-3 w-3" />
+                    )}
+                  </button>
+                </div>
+              );
+            })}
+          </div>
         )}
       </div>
     </section>

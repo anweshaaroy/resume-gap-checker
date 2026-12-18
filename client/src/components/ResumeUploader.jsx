@@ -501,10 +501,7 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
             </div>
           )}
 
-          <div className="flex items-center justify-between border-t border-[#EFEAE2] pt-4">
-            <span className="hidden text-[11px] text-stone-400 sm:inline">
-              Tip: Press <kbd className="rounded border border-[#E7E1D8] bg-[#FAF8F4] px-1.5 py-0.5 font-sans text-[10px] text-stone-600">Ctrl</kbd> + <kbd className="rounded border border-[#E7E1D8] bg-[#FAF8F4] px-1.5 py-0.5 font-sans text-[10px] text-stone-600">Enter</kbd> to run
-            </span>
+          <div className="flex justify-end border-t border-[#EFEAE2] pt-4">
             <button
               type="submit"
               disabled={isSubmitting}
