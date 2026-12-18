@@ -92,7 +92,7 @@ export default function BulletRewriter({ rewrites = [], highlighted = false }) {
               >
                 <div className="grid grid-cols-1 divide-y divide-[#E7E1D8] md:grid-cols-2 md:divide-x md:divide-y-0">
                   {/* Before */}
-                  <div className="p-4">
+                  <div className="bg-[#FDF9FA] p-4">
                     <span className="mb-2 inline-block rounded border border-[#F3C8D1] bg-[#FDF2F4] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#9F1239]">
                       Weak Bullet (Before)
                     </span>

@@ -254,8 +254,8 @@ export default function Dashboard() {
               onResetSimulation={() => setCheckedKeywords(new Set())}
             />
 
-            {/* Clean Report Section Tabs */}
-            <div className="no-print flex flex-wrap items-center gap-2 border-b border-[#E7E1D8] pb-3">
+            {/* Clean Report Section Tabs (2x2 symmetrical grid on mobile, inline row on sm+) */}
+            <div className="no-print grid grid-cols-2 gap-2 border-b border-[#E7E1D8] pb-3 sm:flex sm:flex-wrap sm:items-center">
               {REPORT_TABS.map(({ id, label, icon: TabIcon }) => {
                 const isActive = reportTab === id;
                 return (
@@ -263,13 +263,13 @@ export default function Dashboard() {
                     key={id}
                     type="button"
                     onClick={() => setReportTab(id)}
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-medium transition ${
+                    className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium transition sm:justify-start sm:px-3.5 ${
                       isActive
                         ? 'bg-[#1C1917] text-white shadow-[0_1px_2px_rgba(28,25,23,0.12)]'
                         : 'border border-[#E7E1D8] bg-white text-stone-600 hover:border-[#D6CEC2] hover:text-stone-900'
                     }`}
                   >
-                    <TabIcon className="h-3.5 w-3.5" />
+                    <TabIcon className="h-3.5 w-3.5 shrink-0" />
                     {label}
                   </button>
                 );

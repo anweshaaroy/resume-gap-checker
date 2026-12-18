@@ -154,7 +154,7 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10"
+      className="mx-auto grid max-w-3xl grid-cols-1 items-start gap-7 lg:max-w-6xl lg:grid-cols-12 lg:gap-10"
     >
       {/* Left Column — Editorial Intro + Steps + PDF/Text Card */}
       <div className="space-y-6 lg:col-span-5">

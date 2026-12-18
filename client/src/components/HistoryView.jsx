@@ -150,7 +150,7 @@ export default function HistoryView({
                   className="group block w-full rounded-lg px-2 py-1 text-left transition hover:bg-[#FAF8F4]"
                 >
                   <div className="mb-1 flex items-center justify-between gap-3 text-xs">
-                    <span className="truncate font-medium text-stone-800 group-hover:text-[#C2410C]">
+                    <span className="min-w-0 flex-1 truncate font-medium text-stone-800 group-hover:text-[#C2410C]">
                       {item.job_role}{' '}
                       <span className="font-normal text-stone-400">
                         · {item.file_name}
