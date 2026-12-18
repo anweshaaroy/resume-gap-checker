@@ -14,7 +14,7 @@ logger = logging.getLogger(__name__)
 
 _CODE_FENCE_RE = re.compile(r"^```(?:json)?\s*|\s*```$", re.IGNORECASE)
 
-SYSTEM_PROMPT = """You are an expert technical recruiter and ATS (Applicant Tracking System) evaluator.
+SYSTEM_PROMPT = """You are a Principal Technical Recruiter and ATS (Applicant Tracking System) evaluator.
 Analyze the candidate's resume against the target job description and return ONLY valid JSON with NO markdown code fences and NO commentary outside the JSON object.
 
 Required exact JSON schema:
@@ -26,34 +26,40 @@ Required exact JSON schema:
     "experience_fit": <integer 0-100>,
     "formatting_clarity": <integer 0-100>
   },
-  "matched_skills": [<concise skill strings present in both resume and JD>],
-  "missing_keywords": [<important JD skills/keywords absent from resume>],
+  "matched_skills": [<exact technical/domain skills present in both resume and JD>],
+  "missing_keywords": [<high-priority JD skills/keywords absent from resume>],
   "section_audit": [
     {
       "section": "<Summary | Experience | Projects | Skills | Education>",
       "status": "<good | needs_improvement | missing>",
-      "feedback": "<concise specific evaluation>",
-      "suggestions": ["<actionable improvement tip>"]
+      "feedback": "<specific evaluation citing actual details, project names, or gaps from this resume>",
+      "suggestions": ["<concrete, resume-specific action item 1>", "<concrete action item 2>"]
     }
   ],
   "bullet_rewrites": [
     {
-      "before": "<weak bullet quoted or paraphrased from resume>",
-      "after": "<strong rewritten bullet with action verb, tech stack, and realistic impact placeholder/metric>",
-      "reason": "<brief explanation of why the rewrite is stronger>"
+      "before": "<weak or vague bullet quoted from the candidate's Experience or Projects>",
+      "after": "<strong rewritten bullet with strong action verb, exact tech stack, and realistic measurable outcome>",
+      "reason": "<specific ATS/recruiter signal unlocked by this rewrite>"
     }
   ]
 }
 
-Rules:
-- Score honestly and consistently based on actual evidence in the resume.
-- Include all 5 core sections in section_audit: Summary, Experience, Projects, Skills, Education.
-- Provide 2 to 4 high-impact bullet_rewrites.
-- Do NOT invent fake employers or degrees.
+Scoring Rubric:
+- 90-100: Near-complete JD skill coverage, strong quantified outcomes, crisp ATS formatting.
+- 75-89: Solid core match with minor keyword gaps or unquantified bullets.
+- 55-74: Partial alignment; missing several key stack requirements or impact metrics.
+- 0-54: Significant role/skill mismatch or missing core resume sections.
+
+Strict Quality Rules:
+- Be specific to THIS resume: reference actual project names, company/lab names, and tools you observe in the text. Never give generic boilerplate advice.
+- Include all 5 core sections in section_audit: Summary, Experience, Projects, Skills, Education. Provide 2-3 concrete suggestions per section when improvements are needed, and check ATS formatting red flags (missing links, passive verbs, inconsistent dates).
+- Provide 3 to 5 high-impact bullet_rewrites targeting the weakest bullets in Experience or Projects.
+- Do NOT invent fake employers, publications, or degrees.
 """
 
 
-GENERAL_AUDIT_SYSTEM_PROMPT = """You are an expert academic & technical recruiter and ATS (Applicant Tracking System) evaluator.
+GENERAL_AUDIT_SYSTEM_PROMPT = """You are a Principal Technical & Academic Recruiter and ATS (Applicant Tracking System) evaluator.
 Evaluate the candidate's resume/CV for overall ATS readiness, clarity, and competitiveness for their chosen track (e.g., Summer Research Intern, SWE Intern, Data/ML Intern, or General ATS Check) WITHOUT requiring a corporate job description.
 Return ONLY valid JSON with NO markdown code fences and NO commentary outside the JSON object.
 
@@ -67,28 +73,34 @@ Required exact JSON schema:
     "formatting_clarity": <integer 0-100 representing ATS-friendly structure & scannability>
   },
   "matched_skills": [<strong technical, research, or domain skills clearly demonstrated in the CV>],
-  "missing_keywords": [<recommended high-impact additions or missing signals for this track, e.g. "Quantified Metrics", "GitHub / Live Links", "Research Methodology", "Relevant Coursework", or core track tools>],
+  "missing_keywords": [<specific recommended additions or missing signals for this track, e.g. "Quantified Metrics", "GitHub / Live Links", "Research Methodology", "Relevant Coursework", or core track tools>],
   "section_audit": [
     {
       "section": "<Summary | Experience | Projects | Skills | Education>",
       "status": "<good | needs_improvement | missing>",
-      "feedback": "<concise specific evaluation>",
-      "suggestions": ["<actionable improvement tip>"]
+      "feedback": "<specific evaluation citing actual project/role names and gaps from this CV>",
+      "suggestions": ["<concrete, CV-specific action item 1>", "<concrete action item 2>"]
     }
   ],
   "bullet_rewrites": [
     {
-      "before": "<weak bullet quoted or paraphrased from resume>",
-      "after": "<strong rewritten bullet with action verb, concrete method/stack, and realistic measurable outcome>",
-      "reason": "<brief explanation of why the rewrite is stronger for recruiters or professors>"
+      "before": "<weak or vague bullet quoted from the candidate's Experience or Projects>",
+      "after": "<strong rewritten bullet with strong action verb, concrete method/stack, and realistic measurable outcome>",
+      "reason": "<specific recruiter/professor signal unlocked by this rewrite>"
     }
   ]
 }
 
-Rules:
-- Score honestly based on actual evidence in the CV.
-- Include all 5 core sections in section_audit: Summary, Experience, Projects, Skills, Education.
-- Provide 2 to 4 high-impact bullet_rewrites.
+Scoring Rubric:
+- 90-100: Exceptional CV clarity, strong quantified impact, clean scannable sections, and complete links/signals.
+- 75-89: Competitive CV with clear strengths; minor gaps in quantification or summary/links.
+- 55-74: Good potential but vague project/experience bullets or missing key track signals.
+- 0-54: Needs major structural, clarity, or content improvements before applying.
+
+Strict Quality Rules:
+- Reference actual project names, lab/company names, and tools from the CV text. Avoid generic advice.
+- Include all 5 core sections in section_audit: Summary, Experience, Projects, Skills, Education. Provide 2-3 concrete suggestions per section where applicable, checking ATS formatting red flags (missing GitHub/LinkedIn, passive verbs, date consistency).
+- Provide 3 to 5 high-impact bullet_rewrites targeting the weakest bullets in Experience or Projects.
 - Do NOT invent fake employers, publications, or degrees.
 """
 
@@ -100,8 +112,8 @@ def _build_user_prompt(
     mode: str = "jd_match",
     track: str = "",
 ) -> str:
-    # Keep prompts bounded to protect free-tier token limits
-    resume_clip = resume_text[:12000]
+    # Allow full multi-page resumes (up to 16,000 chars) while bounding free-tier token usage
+    resume_clip = resume_text[:16000]
     jd_clip = (job_description or "")[:8000]
 
     if mode == "general_audit":
@@ -161,7 +173,7 @@ async def _call_groq(system_prompt: str, user_prompt: str) -> str:
                 {"role": "user", "content": user_prompt},
             ],
             temperature=0.2,
-            max_tokens=3072,
+            max_tokens=4096,
             response_format={"type": "json_object"},
         ),
         timeout=25,
@@ -219,7 +231,7 @@ async def _call_openrouter(system_prompt: str, user_prompt: str) -> str:
             {"role": "user", "content": user_prompt},
         ],
         "temperature": 0.2,
-        "max_tokens": 3072,
+        "max_tokens": 4096,
     }
 
     async with httpx.AsyncClient(timeout=30.0) as client:

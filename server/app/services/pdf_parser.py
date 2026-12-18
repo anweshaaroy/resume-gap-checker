@@ -33,9 +33,19 @@ def extract_text_from_pdf(pdf_bytes: bytes, min_chars: int = 50) -> str:
 
         pages_text: list[str] = []
         for page in doc:
-            text = page.get_text("text", sort=True)
-            if text:
-                pages_text.append(text.strip())
+            # Extract text blocks to preserve logical section/column boundaries cleanly
+            blocks = page.get_text("blocks")
+            text_blocks = [
+                b[4].strip()
+                for b in sorted(blocks, key=lambda blk: (round(blk[1], 1), round(blk[0], 1)))
+                if len(b) >= 5 and isinstance(b[4], str) and b[4].strip()
+            ]
+            if text_blocks:
+                pages_text.append("\n".join(text_blocks))
+            else:
+                fallback_text = page.get_text("text", sort=True).strip()
+                if fallback_text:
+                    pages_text.append(fallback_text)
     finally:
         doc.close()
 
