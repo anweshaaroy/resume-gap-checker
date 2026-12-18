@@ -80,8 +80,8 @@ export default function SectionAudit({
       }`}
     >
       <div className="mb-4 flex items-center gap-2">
-        <ClipboardList className="h-4 w-4 text-[#C2410C]" />
-        <h3 className="text-sm font-semibold text-stone-900">Section-by-Section Audit</h3>
+        <ClipboardList className="h-4 w-4 text-[#C2410C] sm:h-5 sm:w-5" />
+        <h3 className="text-base font-semibold text-stone-900">Section-by-Section Audit</h3>
       </div>
 
       {sections.length === 0 ? (
@@ -97,7 +97,7 @@ export default function SectionAudit({
                 className="rounded-lg border border-[#EFEAE2] bg-[#FAF8F4] p-4 transition hover:-translate-y-0.5 hover:border-[#DED5C8] hover:shadow-[0_4px_12px_rgba(28,25,23,0.05)]"
               >
                 <div className="mb-2 flex items-center justify-between gap-2">
-                  <h4 className="text-sm font-semibold text-stone-900">{item.section}</h4>
+                  <h4 className="text-[15px] font-semibold text-stone-900">{item.section}</h4>
                   <span
                     className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium ${meta.badge}`}
                   >
@@ -106,12 +106,12 @@ export default function SectionAudit({
                   </span>
                 </div>
 
-                <p className="text-[13px] leading-relaxed text-stone-600 sm:text-xs">{item.feedback}</p>
+                <p className="text-[13px] leading-relaxed text-stone-600 sm:text-sm">{item.feedback}</p>
 
                 {Array.isArray(item.suggestions) && item.suggestions.length > 0 && (
                   <ul className="mt-2.5 space-y-1.5 border-t border-[#E7E1D8] pt-2.5">
                     {item.suggestions.map((tip, i) => (
-                      <li key={i} className="flex items-start gap-2 text-[13px] text-stone-700 sm:text-xs">
+                      <li key={i} className="flex items-start gap-2 text-[13px] text-stone-700 sm:text-sm">
                         <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C2410C]" />
                         <span>{tip}</span>
                       </li>
@@ -133,7 +133,7 @@ export default function SectionAudit({
                   Top Priority
                 </span>
               </div>
-              <p className="text-[13px] leading-relaxed text-stone-600 sm:text-xs">
+              <p className="text-[13px] leading-relaxed text-stone-600 sm:text-sm">
                 Focus on these highest-impact edits first to lift your ATS match score:
               </p>
               <ul className="mt-2.5 space-y-1.5 border-t border-[#F6C8B6]/70 pt-2.5">
@@ -142,7 +142,7 @@ export default function SectionAudit({
                     <button
                       type="button"
                       onClick={() => onJumpToTarget?.(win.target)}
-                      className="group flex w-full items-start justify-between gap-2 rounded-md px-1.5 py-1 text-left text-[13px] font-medium text-stone-800 transition hover:bg-white/80 sm:text-xs"
+                      className="group flex w-full items-start justify-between gap-2 rounded-md px-1.5 py-1 text-left text-[13px] font-medium text-stone-800 transition hover:bg-white/80 sm:text-sm"
                     >
                       <span className="flex items-start gap-2">
                         <span className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#FFF1EB] text-[10px] font-bold text-[#C2410C]">

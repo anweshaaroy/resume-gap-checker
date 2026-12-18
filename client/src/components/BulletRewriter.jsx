@@ -45,10 +45,10 @@ export default function BulletRewriter({ rewrites = [], highlighted = false }) {
       <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <PenLine className="h-4 w-4 text-[#C2410C]" />
-            <h3 className="text-sm font-semibold text-stone-900">Bullet-Point Rewrites</h3>
+            <PenLine className="h-4 w-4 text-[#C2410C] sm:h-5 sm:w-5" />
+            <h3 className="text-base font-semibold text-stone-900">Bullet-Point Rewrites</h3>
           </div>
-          <p className="mt-0.5 text-[11px] text-stone-500">
+          <p className="mt-0.5 text-xs text-stone-500">
             Tip: Replace sample metrics with your actual verified numbers before sending.
           </p>
         </div>
@@ -132,7 +132,7 @@ export default function BulletRewriter({ rewrites = [], highlighted = false }) {
                 </div>
 
                 {item.reason && (
-                  <div className="border-t border-[#E7E1D8] bg-[#F6F3EE] px-4 py-2.5 text-[13px] text-stone-600 sm:text-xs">
+                  <div className="border-t border-[#E7E1D8] bg-[#F6F3EE] px-4 py-2.5 text-[13px] text-stone-600 sm:text-sm">
                     <span className="font-semibold text-stone-800">Why it&apos;s stronger:</span>{' '}
                     {item.reason}
                   </div>

@@ -128,10 +128,10 @@ export default function ScoreGauge({
     <section className="rounded-xl border border-[#E7E1D8] bg-white p-5 shadow-[0_2px_10px_rgba(28,25,23,0.04)] md:p-6">
       <div className="mb-5 flex flex-wrap items-start justify-between gap-3 border-b border-[#EFEAE2] pb-4">
         <div>
-          <h2 className="text-lg font-semibold tracking-tight text-stone-900">
+          <h2 className="text-xl font-semibold tracking-tight text-stone-900">
             {report.job_role}
           </h2>
-          <p className="mt-0.5 text-xs text-stone-500">
+          <p className="mt-0.5 text-xs text-stone-500 sm:text-sm">
             {report.file_name} · Analyzed{' '}
             {new Date(report.created_at).toLocaleString(undefined, {
               month: 'short',
@@ -227,7 +227,7 @@ export default function ScoreGauge({
             const val = Math.max(0, Math.min(100, Number(breakdown[key]) || 0));
             return (
               <div key={key}>
-                <div className="mb-1.5 flex items-center justify-between text-[13px] sm:text-xs">
+                <div className="mb-1.5 flex items-center justify-between text-sm">
                   <span className="font-medium text-stone-700">{displayLabel}</span>
                   <span className="font-semibold tabular-nums text-stone-900">{val}%</span>
                 </div>

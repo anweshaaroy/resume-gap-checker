@@ -162,7 +162,7 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F6C8B6] bg-[#FFF1EB] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#C2410C]">
             ATS Evaluation
           </span>
-          <h2 className="mt-3 text-[1.85rem] font-semibold leading-tight tracking-tight text-stone-900 sm:text-3xl md:text-[2.15rem]">
+          <h2 className="mt-3 text-3xl font-semibold leading-tight tracking-tight text-stone-900 sm:text-4xl lg:text-[2.45rem]">
             Benchmark your resume against any role.
           </h2>
         </div>
@@ -208,7 +208,7 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
         {/* Resume Input Card (PDF or Paste Text) */}
         <div className="rounded-2xl border border-[#E7E1D8] bg-white p-4 shadow-[0_2px_10px_rgba(28,25,23,0.04)]">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <div className="inline-flex rounded-lg border border-[#E7E1D8] bg-[#F6F3EE] p-0.5 text-[11px] font-semibold">
+            <div className="inline-flex rounded-lg border border-[#E7E1D8] bg-[#F6F3EE] p-0.5 text-xs font-semibold">
               <button
                 type="button"
                 onClick={() => {
@@ -243,13 +243,13 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
               <button
                 type="button"
                 onClick={handleLoadSample}
-                className="inline-flex items-center gap-1 text-[11px] font-medium text-[#C2410C] transition hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[#C2410C] transition hover:underline"
               >
-                <FlaskConical className="h-3 w-3" />
+                <FlaskConical className="h-3.5 w-3.5" />
                 Try sample
               </button>
               {inputMethod === 'pdf' && (
-                <span className="text-[11px] text-stone-400">Max 5 MB</span>
+                <span className="text-xs text-stone-400">Max 5 MB</span>
               )}
             </div>
           </div>
@@ -263,7 +263,7 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
                 onChange={(e) => setResumeText(e.target.value)}
                 onKeyDown={handleKeyDownShortcut}
                 placeholder="Paste your resume text here to test quickly without exporting a PDF..."
-                className="w-full resize-y rounded-xl border border-[#D8D0C4] bg-[#FAF8F4] px-3.5 py-3 text-sm leading-relaxed text-stone-900 placeholder-stone-400 outline-none transition focus:border-[#C2410C] focus:bg-white focus:ring-2 focus:ring-[#C2410C]/15 sm:text-xs"
+                className="w-full resize-y rounded-xl border border-[#D8D0C4] bg-[#FAF8F4] px-3.5 py-3 text-sm leading-relaxed text-stone-900 placeholder-stone-400 outline-none transition focus:border-[#C2410C] focus:bg-white focus:ring-2 focus:ring-[#C2410C]/15"
               />
               <div className="mt-1.5 flex items-center justify-between text-[11px] text-stone-400">
                 <span>Min {MIN_RESUME_CHARS} chars</span>
@@ -323,10 +323,10 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
               <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#E7E1D8] bg-white text-[#C2410C] shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
                 <UploadCloud className="h-5 w-5" />
               </div>
-              <p className="text-sm font-medium text-stone-800">
+              <p className="text-base font-medium text-stone-800">
                 Drop your PDF resume here
               </p>
-              <p className="mt-1 text-xs text-stone-500">
+              <p className="mt-1 text-sm text-stone-500">
                 or <span className="font-medium text-[#C2410C]">browse from your device</span>
               </p>
               <input
@@ -351,13 +351,13 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
               setMode('jd_match');
               setValidationError('');
             }}
-            className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-2.5 text-xs font-semibold transition sm:gap-2 sm:px-3 sm:py-2 ${
+            className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-2.5 text-xs font-semibold transition sm:gap-2 sm:px-3 sm:py-2.5 sm:text-sm ${
               mode === 'jd_match'
                 ? 'bg-white text-stone-900 shadow-[0_1px_2px_rgba(28,25,23,0.08)]'
                 : 'text-stone-600 hover:text-stone-900'
             }`}
           >
-            <Briefcase className="h-3.5 w-3.5 shrink-0 text-[#C2410C]" />
+            <Briefcase className="h-4 w-4 shrink-0 text-[#C2410C]" />
             Match a Job
           </button>
 
@@ -367,13 +367,13 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
               setMode('general_audit');
               setValidationError('');
             }}
-            className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-2.5 text-xs font-semibold transition sm:gap-2 sm:px-3 sm:py-2 ${
+            className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-2.5 text-xs font-semibold transition sm:gap-2 sm:px-3 sm:py-2.5 sm:text-sm ${
               mode === 'general_audit'
                 ? 'bg-white text-[#C2410C] shadow-[0_1px_2px_rgba(28,25,23,0.08)]'
                 : 'text-stone-600 hover:text-stone-900'
             }`}
           >
-            <GraduationCap className="h-3.5 w-3.5 shrink-0 text-[#C2410C]" />
+            <GraduationCap className="h-4 w-4 shrink-0 text-[#C2410C]" />
             CV / Intern Audit
           </button>
         </div>
@@ -399,7 +399,7 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
                   onChange={(e) => setJobRole(e.target.value)}
                   onKeyDown={handleKeyDownShortcut}
                   placeholder="e.g., Backend Engineer, Full-Stack Developer"
-                  className="w-full rounded-xl border border-[#D8D0C4] bg-[#FFFEFC] px-4 py-3 text-sm text-stone-900 placeholder-stone-400 outline-none transition focus:border-[#C2410C] focus:ring-2 focus:ring-[#C2410C]/15"
+                  className="w-full rounded-xl border border-[#D8D0C4] bg-[#FFFEFC] px-4 py-3 text-sm text-stone-900 placeholder-stone-400 outline-none transition focus:border-[#C2410C] focus:ring-2 focus:ring-[#C2410C]/15 sm:text-[15px]"
                 />
               </div>
 
@@ -423,7 +423,7 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
                   onChange={(e) => setJobDescription(e.target.value)}
                   onKeyDown={handleKeyDownShortcut}
                   placeholder="Paste the full job description including responsibilities, qualifications, and required skills..."
-                  className="w-full resize-y rounded-xl border border-[#D8D0C4] bg-[#FFFEFC] px-4 py-3.5 text-sm leading-relaxed text-stone-900 placeholder-stone-400 outline-none transition focus:border-[#C2410C] focus:ring-2 focus:ring-[#C2410C]/15"
+                  className="w-full resize-y rounded-xl border border-[#D8D0C4] bg-[#FFFEFC] px-4 py-3.5 text-sm leading-relaxed text-stone-900 placeholder-stone-400 outline-none transition focus:border-[#C2410C] focus:ring-2 focus:ring-[#C2410C]/15 sm:text-[15px]"
                 />
                 {jdQuality && (
                   <div className="mt-2 space-y-1">

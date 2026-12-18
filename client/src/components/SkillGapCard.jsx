@@ -34,8 +34,8 @@ export default function SkillGapCard({
       <div className="rounded-xl border border-[#E7E1D8] bg-white p-5 shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 text-[#4D7C0F]" />
-            <h3 className="text-sm font-semibold text-stone-900">{leftTitle}</h3>
+            <CheckCircle2 className="h-4 w-4 text-[#4D7C0F] sm:h-5 sm:w-5" />
+            <h3 className="text-base font-semibold text-stone-900">{leftTitle}</h3>
           </div>
           <span className="rounded-md border border-[#D7E2C2] bg-[#F3F6EC] px-2 py-0.5 text-xs font-semibold tabular-nums text-[#3F6212]">
             {matchedSkills.length}
@@ -49,7 +49,7 @@ export default function SkillGapCard({
             {matchedSkills.map((skill) => (
               <span
                 key={skill}
-                className="inline-flex items-center rounded-md border border-[#D7E2C2] bg-[#F3F6EC] px-2.5 py-1 text-xs font-medium text-[#3F6212]"
+                className="inline-flex items-center rounded-md border border-[#D7E2C2] bg-[#F3F6EC] px-2.5 py-1 text-xs font-medium text-[#3F6212] sm:text-[13px]"
               >
                 {skill}
               </span>
@@ -68,8 +68,8 @@ export default function SkillGapCard({
       >
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <XCircle className="h-4 w-4 text-[#9F1239]" />
-            <h3 className="text-sm font-semibold text-stone-900">{rightTitle}</h3>
+            <XCircle className="h-4 w-4 text-[#9F1239] sm:h-5 sm:w-5" />
+            <h3 className="text-base font-semibold text-stone-900">{rightTitle}</h3>
             <span className="rounded-md border border-[#F3C8D1] bg-[#FDF2F4] px-2 py-0.5 text-xs font-semibold tabular-nums text-[#9F1239]">
               {missingKeywords.length}
             </span>
@@ -118,7 +118,7 @@ export default function SkillGapCard({
                 return (
                   <div
                     key={keyword}
-                    className={`inline-flex max-w-full items-center rounded-md border text-xs font-medium transition active:scale-95 ${
+                    className={`inline-flex max-w-full items-center rounded-md border text-xs font-medium transition active:scale-95 sm:text-[13px] ${
                       isChecked
                         ? 'border-[#D7E2C2] bg-[#F3F6EC] text-[#3F6212]'
                         : 'border-[#F3C8D1] bg-[#FDF2F4] text-[#9F1239]'

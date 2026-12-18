@@ -43,13 +43,13 @@ export default function Header({
       <button
         type="button"
         onClick={() => onNavigate('analyze')}
-        className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition md:flex-none md:px-3.5 ${
+        className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition md:flex-none md:px-4 md:text-sm ${
           activeTab === 'analyze'
             ? 'bg-white text-stone-900 shadow-[0_1px_2px_rgba(28,25,23,0.08)]'
             : 'text-stone-600 hover:text-stone-900'
         }`}
       >
-        <FileSpreadsheet className="h-3.5 w-3.5 shrink-0" />
+        <FileSpreadsheet className="h-3.5 w-3.5 shrink-0 md:h-4 md:w-4" />
         Analyze
       </button>
 
@@ -57,7 +57,7 @@ export default function Header({
         <button
           type="button"
           onClick={() => onNavigate('report')}
-          className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition md:flex-none md:px-3.5 ${
+          className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition md:flex-none md:px-4 md:text-sm ${
             activeTab === 'report'
               ? 'bg-white text-[#C2410C] shadow-[0_1px_2px_rgba(28,25,23,0.08)]'
               : 'text-stone-600 hover:text-stone-900'
@@ -70,16 +70,16 @@ export default function Header({
       <button
         type="button"
         onClick={() => onNavigate('history')}
-        className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition md:flex-none md:px-3.5 ${
+        className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition md:flex-none md:px-4 md:text-sm ${
           activeTab === 'history'
             ? 'bg-white text-stone-900 shadow-[0_1px_2px_rgba(28,25,23,0.08)]'
             : 'text-stone-600 hover:text-stone-900'
         }`}
       >
-        <Clock className="h-3.5 w-3.5 shrink-0" />
+        <Clock className="h-3.5 w-3.5 shrink-0 md:h-4 md:w-4" />
         History
         <span
-          className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold tabular-nums leading-none ${
+          className={`rounded-full px-1.5 py-0.5 text-[11px] font-semibold tabular-nums leading-none ${
             activeTab === 'history'
               ? 'bg-[#FFF1EB] text-[#C2410C]'
               : 'bg-[#E7E1D8] text-stone-600'
@@ -106,10 +106,10 @@ export default function Header({
               <FileSearch className="h-4.5 w-4.5 md:h-5 md:w-5" />
             </div>
             <div className="min-w-0">
-              <h1 className="truncate text-base font-bold tracking-tight text-stone-900 sm:text-lg">
+              <h1 className="truncate text-base font-bold tracking-tight text-stone-900 sm:text-xl">
                 Resume Gap Checker
               </h1>
-              <p className="hidden text-[11px] font-medium text-stone-500 sm:block">AI ATS Matcher</p>
+              <p className="hidden text-xs font-medium text-stone-500 sm:block">AI ATS Matcher</p>
             </div>
           </button>
 
