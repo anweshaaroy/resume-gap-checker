@@ -118,7 +118,7 @@ export default function SkillGapCard({
                 return (
                   <div
                     key={keyword}
-                    className={`inline-flex items-center rounded-md border text-xs font-medium transition active:scale-95 ${
+                    className={`inline-flex max-w-full items-center rounded-md border text-xs font-medium transition active:scale-95 ${
                       isChecked
                         ? 'border-[#D7E2C2] bg-[#F3F6EC] text-[#3F6212]'
                         : 'border-[#F3C8D1] bg-[#FDF2F4] text-[#9F1239]'
@@ -128,10 +128,10 @@ export default function SkillGapCard({
                       type="button"
                       onClick={() => onToggleKeyword?.(keyword)}
                       title="Mark as planned / added to simulate ATS score"
-                      className="inline-flex items-center gap-1.5 py-1 pl-2.5 pr-1.5"
+                      className="inline-flex min-w-0 items-center gap-1.5 py-1 pl-2.5 pr-1.5 text-left"
                     >
                       <span
-                        className={`inline-flex h-3.5 w-3.5 items-center justify-center rounded border text-[9px] ${
+                        className={`inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border text-[9px] ${
                           isChecked
                             ? 'border-[#4D7C0F] bg-[#4D7C0F] text-white'
                             : 'border-[#F3C8D1] bg-white'
@@ -139,7 +139,7 @@ export default function SkillGapCard({
                       >
                         {isChecked && <Check className="h-2.5 w-2.5" />}
                       </span>
-                      <span className={isChecked ? 'line-through opacity-80' : ''}>
+                      <span className={`break-words ${isChecked ? 'line-through opacity-80' : ''}`}>
                         {keyword}
                       </span>
                     </button>

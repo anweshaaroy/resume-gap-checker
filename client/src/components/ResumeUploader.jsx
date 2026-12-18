@@ -168,7 +168,7 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
         </div>
 
         {/* 3-Step Indicator */}
-        <div className="flex flex-wrap items-center gap-2 text-xs">
+        <div className="flex flex-wrap items-center gap-1.5 text-[11px] sm:gap-2 sm:text-xs">
           <span
             className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-medium transition ${
               step1Done
@@ -183,7 +183,7 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
             )}
             Upload Resume
           </span>
-          <span className="text-stone-400">→</span>
+          <span className="hidden text-stone-400 sm:inline">→</span>
           <span
             className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-medium transition ${
               step2Done
@@ -198,7 +198,7 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
             )}
             {mode === 'general_audit' ? 'Select Track' : 'Add Job Details'}
           </span>
-          <span className="text-stone-400">→</span>
+          <span className="hidden text-stone-400 sm:inline">→</span>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E7E1D8] bg-white px-2.5 py-1 font-medium text-stone-500">
             <span className="text-[10px] font-bold text-[#C2410C]">3</span>
             ATS Report
@@ -351,14 +351,14 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
               setMode('jd_match');
               setValidationError('');
             }}
-            className={`inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold transition ${
+            className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-2 text-[11px] font-semibold transition sm:gap-2 sm:px-3 sm:text-xs ${
               mode === 'jd_match'
                 ? 'bg-white text-stone-900 shadow-[0_1px_2px_rgba(28,25,23,0.08)]'
                 : 'text-stone-600 hover:text-stone-900'
             }`}
           >
-            <Briefcase className="h-3.5 w-3.5 text-[#C2410C]" />
-            Match a Job (JD)
+            <Briefcase className="h-3.5 w-3.5 shrink-0 text-[#C2410C]" />
+            Match a Job
           </button>
 
           <button
@@ -367,14 +367,14 @@ export default function ResumeUploader({ onAnalyze, isSubmitting }) {
               setMode('general_audit');
               setValidationError('');
             }}
-            className={`inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold transition ${
+            className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-2 text-[11px] font-semibold transition sm:gap-2 sm:px-3 sm:text-xs ${
               mode === 'general_audit'
                 ? 'bg-white text-[#C2410C] shadow-[0_1px_2px_rgba(28,25,23,0.08)]'
                 : 'text-stone-600 hover:text-stone-900'
             }`}
           >
-            <GraduationCap className="h-3.5 w-3.5 text-[#C2410C]" />
-            General CV / Intern Audit
+            <GraduationCap className="h-3.5 w-3.5 shrink-0 text-[#C2410C]" />
+            CV / Intern Audit
           </button>
         </div>
 

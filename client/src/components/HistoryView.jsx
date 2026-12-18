@@ -91,33 +91,33 @@ export default function HistoryView({
         </button>
       </div>
 
-      {/* Compact KPI Strip */}
+      {/* Compact KPI Strip — 3 columns even on mobile */}
       {history.length > 0 && (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <div className="rounded-xl border border-[#E7E1D8] bg-white px-4 py-3.5 shadow-[0_1px_2px_rgba(28,25,23,0.03)]">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">
-              Total Scans
+        <div className="grid grid-cols-3 gap-2 sm:gap-3">
+          <div className="rounded-xl border border-[#E7E1D8] bg-white px-3 py-3 shadow-[0_1px_2px_rgba(28,25,23,0.03)] sm:px-4 sm:py-3.5">
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-stone-500 sm:text-[11px]">
+              Scans
             </p>
-            <p className="mt-1 text-2xl font-bold tabular-nums text-stone-900">
+            <p className="mt-1 text-xl font-bold tabular-nums text-stone-900 sm:text-2xl">
               {stats.total}
             </p>
           </div>
-          <div className="rounded-xl border border-[#E7E1D8] bg-white px-4 py-3.5 shadow-[0_1px_2px_rgba(28,25,23,0.03)]">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">
-              Average Score
+          <div className="rounded-xl border border-[#E7E1D8] bg-white px-3 py-3 shadow-[0_1px_2px_rgba(28,25,23,0.03)] sm:px-4 sm:py-3.5">
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-stone-500 sm:text-[11px]">
+              Avg Score
             </p>
-            <p className="mt-1 text-2xl font-bold tabular-nums text-[#C2410C]">
+            <p className="mt-1 text-xl font-bold tabular-nums text-[#C2410C] sm:text-2xl">
               {stats.avg}
-              <span className="ml-0.5 text-sm font-medium text-stone-400">/100</span>
+              <span className="ml-0.5 text-xs font-medium text-stone-400 sm:text-sm">/100</span>
             </p>
           </div>
-          <div className="rounded-xl border border-[#E7E1D8] bg-white px-4 py-3.5 shadow-[0_1px_2px_rgba(28,25,23,0.03)]">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+          <div className="rounded-xl border border-[#E7E1D8] bg-white px-3 py-3 shadow-[0_1px_2px_rgba(28,25,23,0.03)] sm:px-4 sm:py-3.5">
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-stone-500 sm:text-[11px]">
               Best Score
             </p>
-            <p className="mt-1 text-2xl font-bold tabular-nums text-[#3F6212]">
+            <p className="mt-1 text-xl font-bold tabular-nums text-[#3F6212] sm:text-2xl">
               {stats.best}
-              <span className="ml-0.5 text-sm font-medium text-stone-400">/100</span>
+              <span className="ml-0.5 text-xs font-medium text-stone-400 sm:text-sm">/100</span>
             </p>
           </div>
         </div>
@@ -175,31 +175,31 @@ export default function HistoryView({
 
       {/* Search & Sort Bar */}
       {history.length > 0 && (
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-row items-center gap-2 sm:justify-between sm:gap-3">
           <div className="relative flex-1 sm:max-w-sm">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search by role or file name..."
+              placeholder="Search role or file..."
               className="w-full rounded-xl border border-[#D8D0C4] bg-white py-2 pl-9 pr-3 text-sm text-stone-900 placeholder-stone-400 outline-none transition focus:border-[#C2410C] focus:ring-2 focus:ring-[#C2410C]/15"
             />
           </div>
 
-          <div className="flex items-center gap-2">
-            <label htmlFor="history-sort" className="text-xs font-medium text-stone-500">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <label htmlFor="history-sort" className="hidden text-xs font-medium text-stone-500 sm:inline">
               Sort:
             </label>
             <select
               id="history-sort"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="rounded-xl border border-[#D8D0C4] bg-white px-3 py-2 text-xs font-medium text-stone-800 outline-none transition focus:border-[#C2410C] focus:ring-2 focus:ring-[#C2410C]/15"
+              className="rounded-xl border border-[#D8D0C4] bg-white px-2.5 py-2 text-xs font-medium text-stone-800 outline-none transition focus:border-[#C2410C] focus:ring-2 focus:ring-[#C2410C]/15 sm:px-3"
             >
               <option value="newest">Newest</option>
-              <option value="highest">Highest Score</option>
-              <option value="lowest">Lowest Score</option>
+              <option value="highest">Highest</option>
+              <option value="lowest">Lowest</option>
             </select>
           </div>
         </div>
