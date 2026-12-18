@@ -2,6 +2,7 @@ import asyncio
 import json
 import logging
 import re
+from datetime import datetime, timezone
 
 import httpx
 from fastapi import HTTPException, status
@@ -54,6 +55,7 @@ Scoring Rubric:
 Strict Quality Rules:
 - Be specific to THIS resume: reference actual project names, company/lab names, and tools you observe in the text. Never give generic boilerplate advice.
 - Include all 5 core sections in section_audit: Summary, Experience, Projects, Skills, Education. Provide 2-3 concrete suggestions per section when improvements are needed, and check ATS formatting red flags (missing links, passive verbs, inconsistent dates).
+- Always evaluate resume dates relative to the provided CURRENT DATE (never flag dates on or before CURRENT DATE as future-dated).
 - Provide 3 to 5 high-impact bullet_rewrites targeting the weakest bullets in Experience or Projects.
 - Do NOT invent fake employers, publications, or degrees.
 """
@@ -100,6 +102,7 @@ Scoring Rubric:
 Strict Quality Rules:
 - Reference actual project names, lab/company names, and tools from the CV text. Avoid generic advice.
 - Include all 5 core sections in section_audit: Summary, Experience, Projects, Skills, Education. Provide 2-3 concrete suggestions per section where applicable, checking ATS formatting red flags (missing GitHub/LinkedIn, passive verbs, date consistency).
+- Always evaluate CV dates relative to the provided CURRENT DATE (never flag dates on or before CURRENT DATE as future-dated).
 - Provide 3 to 5 high-impact bullet_rewrites targeting the weakest bullets in Experience or Projects.
 - Do NOT invent fake employers, publications, or degrees.
 """
@@ -113,6 +116,7 @@ def _build_user_prompt(
     track: str = "",
 ) -> str:
     # Allow full multi-page resumes (up to 16,000 chars) while bounding free-tier token usage
+    today_str = datetime.now(timezone.utc).strftime("%B %d, %Y")
     resume_clip = resume_text[:16000]
     jd_clip = (job_description or "")[:8000]
 
@@ -120,6 +124,7 @@ def _build_user_prompt(
         goal = track.strip() or job_role.strip() or "General ATS Readiness"
         focus_block = f"\n--- FOCUS NOTE ---\n{jd_clip}\n" if jd_clip.strip() else ""
         return (
+            f"CURRENT DATE: {today_str}\n"
             f"AUDIT TRACK / GOAL: {goal}\n"
             f"{focus_block}\n"
             f"--- RESUME / CV TEXT ---\n{resume_clip}\n\n"
@@ -127,6 +132,7 @@ def _build_user_prompt(
         )
 
     return (
+        f"CURRENT DATE: {today_str}\n"
         f"TARGET JOB ROLE: {job_role}\n\n"
         f"--- JOB DESCRIPTION ---\n{jd_clip}\n\n"
         f"--- RESUME TEXT ---\n{resume_clip}\n\n"
